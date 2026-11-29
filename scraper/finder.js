@@ -7,12 +7,13 @@ const cfg = require('./config');
 const { detectLang } = require('./lang');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
-const CAND_FILE = path.join(DATA_DIR, 'candidates.json');
-const CHECK_FILE = path.join(DATA_DIR, 'checked.json');
-const OUT_FILE = path.join(DATA_DIR, 'channels.json');
-
 const args = process.argv.slice(2);
 const argVal = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
+// --tag xx usa arquivos de dados separados (permite rodar idiomas em paralelo)
+const TAG = argVal('--tag') ? '-' + argVal('--tag') : '';
+const CAND_FILE = path.join(DATA_DIR, `candidates${TAG}.json`);
+const CHECK_FILE = path.join(DATA_DIR, `checked${TAG}.json`);
+const OUT_FILE = path.join(DATA_DIR, 'channels.json');
 const LANGS = (argVal('--langs') || Object.keys(cfg.languages).join(',')).split(',');
 const FRESH = args.includes('--fresh');
 
@@ -188,10 +189,13 @@ async function sortOldest(page) {
 async function exactPublishDate(page, videoId) {
   if (!(await gotoYT(page, `https://www.youtube.com/watch?v=${videoId}&hl=en`))) return null;
   try {
-    await page.waitForFunction(() => window.ytInitialPlayerResponse && window.ytInitialPlayerResponse.microformat, null, { timeout: 15000 });
+    await page.waitForFunction(() => (window.ytInitialPlayerResponse && window.ytInitialPlayerResponse.microformat) ||
+      document.querySelector('meta[itemprop="datePublished"], meta[itemprop="uploadDate"]'), null, { timeout: 20000 });
     return await page.evaluate(() => {
-      const m = window.ytInitialPlayerResponse.microformat.playerMicroformatRenderer || {};
-      return m.publishDate || m.uploadDate || null;
+      const r = window.ytInitialPlayerResponse;
+      const m = (r && r.microformat && r.microformat.playerMicroformatRenderer) || {};
+      const meta = document.querySelector('meta[itemprop="datePublished"], meta[itemprop="uploadDate"]');
+      return m.publishDate || m.uploadDate || (meta && meta.content) || null;
     });
   } catch { return null; }
 }
@@ -256,6 +260,8 @@ async function analyzeChannel(page, cand) {
   // 3) Datas exatas do primeiro vídeo (longo e short)
   const firstLongDate = oldest && oldest.id ? await exactPublishDate(page, oldest.id) : null;
   let firstDate = firstLongDate;
+  // Fallback: data relativa do grid ("2 weeks ago") quando a página do vídeo não informa a data
+  if (!firstDate && oldest && oldest.ageDays !== null) firstDate = new Date(Date.now() - oldest.ageDays * 86400000).toISOString();
   if (oldestShortId) {
     const sd = await exactPublishDate(page, oldestShortId);
     if (sd && (!firstDate || new Date(sd) < new Date(firstDate))) firstDate = sd;
@@ -333,7 +339,10 @@ async function checkPhase(browser, candidates, checked) {
     if (!args.includes('--skip-search')) await searchPhase(browser, candidates);
     await checkPhase(browser, candidates, checked);
   } finally { await browser.close(); }
-  const ok = Object.values(checked).filter((r) => r.status === 'ok')
+  // Junta os resultados de todas as execuções (checked*.json)
+  const all = {};
+  for (const f of fs.readdirSync(DATA_DIR).filter((f) => /^checked.*\.json$/.test(f))) Object.assign(all, load(path.join(DATA_DIR, f), {}));
+  const ok = Object.values(all).filter((r) => r.status === 'ok')
     .sort((a, b) => b.viewsPerDay - a.viewsPerDay);
   save(OUT_FILE, { generatedAt: new Date().toISOString(), criteria: { maxFirstVideoAgeDays: cfg.maxFirstVideoAgeDays, ...cfg.performance, minLongVideoSeconds: cfg.minLongVideoSeconds }, channels: ok });
   console.log(`\n✔ ${ok.length} canais validados salvos em data/channels.json`);
