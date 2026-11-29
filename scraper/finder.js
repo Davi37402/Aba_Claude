@@ -118,7 +118,8 @@ async function searchPhase(browser, candidates) {
             href: a ? a.getAttribute('href') : '',
             channelName: (e.querySelector('ytd-channel-name a') || {}).innerText || '',
             channelHref: ch ? ch.getAttribute('href') : '',
-            meta, duration: dur ? dur.innerText.trim() : ''
+            meta, duration: dur ? dur.innerText.trim() : '',
+            channelId: (() => { try { const d = e.data || {}; const r = ((d.ownerText || d.longBylineText || {}).runs || [])[0]; return r.navigationEndpoint.browseEndpoint.browseId; } catch { return ''; } })()
           };
         }));
         let added = 0;
@@ -133,6 +134,7 @@ async function searchPhase(browser, candidates) {
           const c = candidates.channels[chKey] || (candidates.channels[chKey] = {
             href: chKey, name: v.channelName.trim(), langs: {}, seenVideos: []
           });
+          if (v.channelId) c.channelId = v.channelId;
           c.langs[lang] = (c.langs[lang] || 0) + 1;
           if (!c.seenVideos.find((s) => s.href === v.href)) { c.seenVideos.push({ title: v.title, href: v.href, views, age }); added++; }
         }
@@ -200,11 +202,30 @@ async function exactPublishDate(page, videoId) {
   } catch { return null; }
 }
 
+// Pré-filtro leve: feed RSS do canal (últimos 15 uploads, inclui shorts/lives) aberto no navegador
+async function rssCheck(page, channelId) {
+  if (!channelId) return null;
+  if (!(await gotoYT(page, `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`))) return null;
+  const dates = await page.evaluate(() => [...document.getElementsByTagName('entry')]
+    .map((e) => (e.getElementsByTagName('published')[0] || {}).textContent).filter(Boolean)).catch(() => null);
+  if (!dates) return null;
+  const sorted = dates.map((d) => new Date(d).getTime()).sort((a, b) => a - b);
+  return { count: dates.length, oldest: sorted.length ? new Date(sorted[0]).toISOString() : null, complete: dates.length < 15 };
+}
+
 function daysSince(iso) { return iso ? (Date.now() - new Date(iso).getTime()) / 86400000 : null; }
 
 async function analyzeChannel(page, cand) {
   const base = `https://www.youtube.com${cand.href}`;
   const res = { href: cand.href, url: base, status: 'rejected', reason: '' };
+
+  // 0) Pré-filtro RSS
+  const rss = await rssCheck(page, cand.channelId);
+  if (rss) {
+    if (rss.count === 0) { res.reason = 'feed vazio'; return res; }
+    const a = daysSince(rss.oldest);
+    if (a > cfg.maxFirstVideoAgeDays + 0.99) { res.reason = `tem vídeos antigos (RSS: ${a.toFixed(0)}d)`; return res; }
+  }
 
   // 1) Aba de vídeos longos
   if (!(await gotoYT(page, `${base}/videos?hl=en`))) { res.reason = 'falha ao abrir /videos'; return res; }
@@ -257,8 +278,9 @@ async function analyzeChannel(page, cand) {
     }
   }
 
-  // 3) Datas exatas do primeiro vídeo (longo e short)
-  const firstLongDate = oldest && oldest.id ? await exactPublishDate(page, oldest.id) : null;
+  // 3) Datas exatas do primeiro vídeo (longo e short). Se o RSS tem < 15 itens, ele já contém o 1º upload.
+  if (rss && rss.complete) oldestShortId = null;
+  const firstLongDate = rss && rss.complete ? rss.oldest : (oldest && oldest.id ? await exactPublishDate(page, oldest.id) : null);
   let firstDate = firstLongDate;
   // Fallback: data relativa do grid ("2 weeks ago") quando a página do vídeo não informa a data
   if (!firstDate && oldest && oldest.ageDays !== null) firstDate = new Date(Date.now() - oldest.ageDays * 86400000).toISOString();
