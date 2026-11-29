@@ -297,7 +297,10 @@ async function analyzeChannel(page, cand) {
     const sd = await exactPublishDate(page, oldestShortId);
     if (sd && (!firstDate || new Date(sd) < new Date(firstDate))) firstDate = sd;
   }
-  const firstAge = daysSince(firstDate);
+  let firstAge = daysSince(firstDate);
+  // Consistência: o 1º vídeo não pode ser mais novo que o vídeo mais antigo visível na grade
+  const gridMax = Math.max(0, ...latest.map((v) => v.ageDays || 0));
+  if (firstAge !== null && gridMax > firstAge + 1) { firstAge = gridMax; firstDate = new Date(Date.now() - gridMax * 86400000).toISOString(); }
   if (firstAge === null) { res.reason = 'sem data do primeiro vídeo'; return res; }
   if (firstAge > cfg.maxFirstVideoAgeDays + 0.99) { res.reason = `primeiro vídeo há ${firstAge.toFixed(0)} dias`; return res; }
 

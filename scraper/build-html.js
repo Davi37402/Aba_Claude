@@ -3,13 +3,25 @@
 const fs = require('fs');
 const path = require('path');
 const cfg = require('./config');
+const { horrorScore } = require('./niche');
 
 const ROOT = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'channels.json'), 'utf8'));
 const LANG_LABEL = Object.fromEntries(Object.entries(cfg.languages).map(([k, v]) => [k, v.label]));
 
 // Dados mínimos para a página
-const channels = data.channels.map((c) => ({
+// Filtro de nicho: só canais de terror
+const horror = data.channels.filter((c) => {
+  const h = horrorScore(c);
+  if (!h.isHorror) console.log(`  fora do nicho: ${c.name} (títulos de terror: ${Math.round(h.titleRatio * 100)}%)`);
+  return h.isHorror;
+});
+// Consistência de datas: 1º vídeo nunca mais novo que o vídeo mais antigo listado
+for (const c of horror) {
+  const gridMax = Math.max(0, ...(c.videos || []).map((v) => v.ageDays || 0));
+  if (gridMax > c.firstVideoAgeDays + 1) { c.firstVideoAgeDays = gridMax; c.firstVideoDate = new Date(Date.now() - gridMax * 864e5).toISOString(); c.viewsPerDay = Math.round(c.longViews / gridMax); }
+}
+const channels = horror.map((c) => ({
   name: c.name, handle: c.handle, url: c.url, avatar: c.avatar, subs: c.subs, language: c.language,
   country: c.country, joined: c.joined, firstVideoDate: c.firstVideoDate, firstVideoAgeDays: c.firstVideoAgeDays,
   longCount: c.longCount, shortsCount: c.shortsCount, longViews: c.longViews, avgViews: c.avgViews,
