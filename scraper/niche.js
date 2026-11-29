@@ -18,6 +18,9 @@ const HORROR = [
   'cursed', 'skinwalker', 'wendigo', 'cryptid', 'eerie', 'sinister', 'nosleep', 'analog horror', 'dark web', 'possessed',
   'não abra', 'não olhe', 'não atenda', 'madrugada', 'meia-noite', 'no abras', 'no mires', 'medianoche', 'minuit', "n'ouvre", 'mitternacht', 'öffne nicht',
   'aterroriz', 'mortal', 'assassin', 'asesin', 'meurtre', 'mörder',
+  'creep', 'crepy', 'creppy', 'legend', 'momia', 'llorona', 'chaneque', 'mummy', 'mumie', 'momie', 'cult', 'urban legend',
+  'si ta ', 'si ton ', 'si tu ', 'si un ', 'si une ', 'se o seu', 'se a sua', 'se sua ', 'se alguém', 'se um ', 'si alguien', 'si tu ',
+  'wenn du', 'wenn dein', 'wenn jemand', 'if your', 'if someone', 'if a ', 'never go', 'nunca ',
   'exorcis', 'witch', 'monster', 'murder', 'killer', 'missing', 'unsolved', 'rules', 'if you', 'night shift', '3am', '3 am'
 ];
 

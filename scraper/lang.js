@@ -18,6 +18,12 @@ function detectLang(text, hints = []) {
   if (/[äöüß]/.test(text)) score.de += 5;
   if (/[èêàùœ]|qu'|l'|d'/.test(text)) score.fr += 3;
   for (const h of hints) if (score[h] !== undefined) score[h] += 1;
+  // Fora dos 5 idiomas: escrita não latina ou tagalo
+  const letters = (text || '').match(/\p{L}/gu) || [];
+  const latin = (text || '').match(/\p{Script=Latin}/gu) || [];
+  if (letters.length && latin.length / letters.length < 0.6) return 'other';
+  const tl = words.filter((w) => ['ng', 'mga', 'ang', 'sa', 'na', 'ko', 'ako', 'nang', 'kulam', 'aswang', 'nakakatakot'].includes(w)).length;
+  if (tl >= 4 && tl > Math.max(...Object.values(score)) * 0.6) return 'other';
   return Object.entries(score).sort((a, b) => b[1] - a[1])[0][0];
 }
 module.exports = { detectLang };

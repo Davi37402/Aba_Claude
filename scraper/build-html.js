@@ -11,7 +11,12 @@ const LANG_LABEL = Object.fromEntries(Object.entries(cfg.languages).map(([k, v])
 
 // Dados mínimos para a página
 // Filtro de nicho: só canais de terror
+const { detectLang } = require('./lang');
 const horror = data.channels.filter((c) => {
+  // re-detecta o idioma com os títulos originais
+  const titles = (c.originalTitles && c.originalTitles.length ? c.originalTitles : (c.videos || []).map((v) => v.title)).join(' ');
+  c.language = detectLang(titles + ' ' + (c.description || ''), [c.language]);
+  if (!LANG_LABEL[c.language]) { console.log(`  fora dos idiomas: ${c.name}`); return false; }
   const h = horrorScore(c);
   if (!h.isHorror) console.log(`  fora do nicho: ${c.name} (títulos de terror: ${Math.round(h.titleRatio * 100)}%)`);
   return h.isHorror;
