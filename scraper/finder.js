@@ -174,6 +174,7 @@ function parseLongItem(it) {
 }
 
 async function sortOldest(page) {
+  const firstBefore = await page.$eval('ytd-rich-item-renderer a[href]', (a) => a.getAttribute('href')).catch(() => '');
   const direct = page.locator('chip-bar-view-model button, yt-chip-cloud-chip-renderer').filter({ hasText: /^Oldest$/ });
   if (await direct.count()) { await direct.first().click(); }
   else {
@@ -184,8 +185,13 @@ async function sortOldest(page) {
     try { await opt.first().waitFor({ timeout: 4000 }); } catch { return false; }
     await opt.first().click();
   }
-  await page.waitForTimeout(2500);
-  return true;
+  // espera a grade realmente mudar para a ordem "mais antigos"
+  for (let i = 0; i < 16; i++) {
+    await page.waitForTimeout(500);
+    const now = await page.$eval('ytd-rich-item-renderer a[href]', (a) => a.getAttribute('href')).catch(() => '');
+    if (now && now !== firstBefore) return true;
+  }
+  return false;
 }
 
 async function exactPublishDate(page, videoId) {
@@ -206,11 +212,12 @@ async function exactPublishDate(page, videoId) {
 async function rssCheck(page, channelId) {
   if (!channelId) return null;
   if (!(await gotoYT(page, `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`))) return null;
-  const dates = await page.evaluate(() => [...document.getElementsByTagName('entry')]
-    .map((e) => (e.getElementsByTagName('published')[0] || {}).textContent).filter(Boolean)).catch(() => null);
-  if (!dates) return null;
+  const entries = await page.evaluate(() => [...document.getElementsByTagName('entry')]
+    .map((e) => ({ d: (e.getElementsByTagName('published')[0] || {}).textContent, t: (e.getElementsByTagName('title')[0] || {}).textContent, id: (e.getElementsByTagName('yt:videoId')[0] || {}).textContent }))).catch(() => null);
+  if (!entries) return null;
+  const dates = entries.map((e) => e.d).filter(Boolean);
   const sorted = dates.map((d) => new Date(d).getTime()).sort((a, b) => a - b);
-  return { count: dates.length, oldest: sorted.length ? new Date(sorted[0]).toISOString() : null, complete: dates.length < 15 };
+  return { count: dates.length, oldest: sorted.length ? new Date(sorted[0]).toISOString() : null, complete: dates.length < 15, titles: entries.map((e) => e.t || ''), titleById: Object.fromEntries(entries.filter((e) => e.id).map((e) => [e.id, e.t])) };
 }
 
 function daysSince(iso) { return iso ? (Date.now() - new Date(iso).getTime()) / 86400000 : null; }
@@ -250,10 +257,12 @@ async function analyzeChannel(page, cand) {
     if (latest.some((v) => v.ageDays !== null && v.ageDays > cfg.maxFirstVideoAgeDays + 6)) { res.reason = 'tem vídeos antigos'; return res; }
   }
   let oldest = latest[latest.length - 1];
-  if (latest.length >= 30 && (await sortOldest(page))) {
+  let oldestReliable = latest.length < 30;
+  if (!oldestReliable && (await sortOldest(page))) {
     const o = (await readGrid(page)).map(parseLongItem);
-    if (o[0]) oldest = o[0];
+    if (o[0]) { oldest = o[0]; oldestReliable = true; }
   }
+  if (!oldestReliable && !(rss && rss.complete)) { res.reason = 'não consegui ordenar por mais antigos'; return res; }
   if (oldest && oldest.ageDays !== null && oldest.ageDays > cfg.maxFirstVideoAgeDays + 6) { res.reason = 'primeiro vídeo longo antigo'; return res; }
 
   const longs = latest.filter((v) => v.id && (v.durationSec === 0 || v.durationSec >= cfg.minLongVideoSeconds));
@@ -283,7 +292,7 @@ async function analyzeChannel(page, cand) {
   const firstLongDate = rss && rss.complete ? rss.oldest : (oldest && oldest.id ? await exactPublishDate(page, oldest.id) : null);
   let firstDate = firstLongDate;
   // Fallback: data relativa do grid ("2 weeks ago") quando a página do vídeo não informa a data
-  if (!firstDate && oldest && oldest.ageDays !== null) firstDate = new Date(Date.now() - oldest.ageDays * 86400000).toISOString();
+  if (!firstDate && oldestReliable && oldest && oldest.ageDays !== null) firstDate = new Date(Date.now() - oldest.ageDays * 86400000).toISOString();
   if (oldestShortId) {
     const sd = await exactPublishDate(page, oldestShortId);
     if (sd && (!firstDate || new Date(sd) < new Date(firstDate))) firstDate = sd;
@@ -310,7 +319,11 @@ async function analyzeChannel(page, cand) {
   const best = longs.reduce((a, b) => (b.views > a.views ? b : a), longs[0]);
   const perf = longViews >= cfg.performance.minTotalViews || best.views >= cfg.performance.minBestVideoViews;
 
-  const lang = detectLang(longs.map((v) => v.title).join(' ') + ' ' + description, Object.keys(cand.langs));
+  // Títulos originais (o RSS não traduz; a interface hl=en traduz automaticamente)
+  const origTitles = (rss && rss.titles && rss.titles.length) ? rss.titles : cand.seenVideos.map((v) => v.title);
+  const lang = detectLang(origTitles.join(' ') + ' ' + description, Object.keys(cand.langs));
+  res.originalTitles = origTitles.slice(0, 15);
+  if (rss && rss.titleById) for (const v of longs) if (rss.titleById[v.id]) v.title = rss.titleById[v.id];
 
   Object.assign(res, {
     name, handle, avatar, subs, totalVideosHdr, joined, country, description,
