@@ -63,7 +63,7 @@ const channels = horror.map((c) => ({
 }));
 
 const json = JSON.stringify({ generatedAt: data.generatedAt, criteria: data.criteria, langs: LANG_LABEL, channels })
-  .replace(/</g, '\\u003c');
+  .replace(/</g, '\\u003c').replace(/\uFFFD/g, '');
 
 const html = `<!doctype html>
 <html lang="pt-BR">
