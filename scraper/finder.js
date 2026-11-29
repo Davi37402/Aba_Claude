@@ -196,9 +196,10 @@ async function sortOldest(page) {
 
 async function exactPublishDate(page, videoId) {
   if (!(await gotoYT(page, `https://www.youtube.com/watch?v=${videoId}&hl=en`))) return null;
+  if (/google\.com\/sorry/.test(page.url())) return null; // bloqueio anti-bot: não tenta contornar
   try {
     await page.waitForFunction(() => (window.ytInitialPlayerResponse && window.ytInitialPlayerResponse.microformat) ||
-      document.querySelector('meta[itemprop="datePublished"], meta[itemprop="uploadDate"]'), null, { timeout: 20000 });
+      document.querySelector('meta[itemprop="datePublished"], meta[itemprop="uploadDate"]'), null, { timeout: 10000 });
     return await page.evaluate(() => {
       const r = window.ytInitialPlayerResponse;
       const m = (r && r.microformat && r.microformat.playerMicroformatRenderer) || {};
@@ -292,6 +293,7 @@ async function analyzeChannel(page, cand) {
   const firstLongDate = rss && rss.complete ? rss.oldest : (oldest && oldest.id ? await exactPublishDate(page, oldest.id) : null);
   let firstDate = firstLongDate;
   // Fallback: data relativa do grid ("2 weeks ago") quando a página do vídeo não informa a data
+  const firstVideoApprox = !firstDate;
   if (!firstDate && oldestReliable && oldest && oldest.ageDays !== null) firstDate = new Date(Date.now() - oldest.ageDays * 86400000).toISOString();
   if (oldestShortId) {
     const sd = await exactPublishDate(page, oldestShortId);
@@ -330,7 +332,7 @@ async function analyzeChannel(page, cand) {
 
   Object.assign(res, {
     name, handle, avatar, subs, totalVideosHdr, joined, country, description,
-    language: lang, firstVideoDate: firstDate, firstVideoAgeDays: +firstAge.toFixed(1),
+    language: lang, firstVideoDate: firstDate, firstVideoApprox, firstVideoAgeDays: +firstAge.toFixed(1),
     longCount: longs.length, shortsCount, longViews, totalViews,
     avgViews: Math.round(longViews / longs.length),
     viewsPerDay: Math.round(longViews / Math.max(1, firstAge)),

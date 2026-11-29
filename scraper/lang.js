@@ -22,6 +22,10 @@ function detectLang(text, hints = []) {
   const letters = (text || '').match(/\p{L}/gu) || [];
   const latin = (text || '').match(/\p{Script=Latin}/gu) || [];
   if (letters.length && latin.length / letters.length < 0.6) return 'other';
+  // Hindi (devanágari ou romanizado/"Hinglish")
+  if (((text || '').match(/[\u0900-\u097F]/g) || []).length >= 5) return 'other';
+  const hi = words.filter((w) => ['kahani', 'kahaniya', 'chudail', 'bhoot', 'wali', 'wala', 'ki', 'ka', 'hai', 'aur', 'kya'].includes(w)).length;
+  if (hi >= 4 && hi > Math.max(...Object.values(score)) * 0.6) return 'other';
   const tl = words.filter((w) => ['ng', 'mga', 'ang', 'sa', 'na', 'ko', 'ako', 'nang', 'kulam', 'aswang', 'nakakatakot'].includes(w)).length;
   if (tl >= 4 && tl > Math.max(...Object.values(score)) * 0.6) return 'other';
   return Object.entries(score).sort((a, b) => b[1] - a[1])[0][0];
