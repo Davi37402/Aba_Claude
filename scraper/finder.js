@@ -1,4 +1,4 @@
-// Niche Finder de Terror — scraper via navegador (Playwright), sem API do YouTube.
+// Niche Finder (nicho via NICHE=...) — scraper via navegador (Playwright), sem API do YouTube.
 // Uso: node scraper/finder.js [--langs pt,es] [--fresh]
 const fs = require('fs');
 const path = require('path');
@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const cfg = require('./config');
 const { detectLang } = require('./lang');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const DATA_DIR = cfg.dataDir;
 const args = process.argv.slice(2);
 const argVal = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 // --tag xx usa arquivos de dados separados (permite rodar idiomas em paralelo)
@@ -385,5 +385,5 @@ async function checkPhase(browser, candidates, checked) {
   const ok = Object.values(all).filter((r) => r.status === 'ok')
     .sort((a, b) => b.viewsPerDay - a.viewsPerDay);
   save(OUT_FILE, { generatedAt: new Date().toISOString(), criteria: { maxFirstVideoAgeDays: cfg.maxFirstVideoAgeDays, ...cfg.performance, minLongVideoSeconds: cfg.minLongVideoSeconds }, channels: ok });
-  console.log(`\n✔ ${ok.length} canais validados salvos em data/channels.json`);
+  console.log(`\n✔ ${ok.length} canais validados salvos em ${OUT_FILE}`);
 })();
