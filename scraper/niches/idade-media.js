@@ -1,6 +1,6 @@
 // Nicho: Idade Média (história medieval)
 const KEYWORDS = [
-  // termos gerais
+  // termos gerais (fortes)
   'medieval', 'mediev', 'idade média', 'idade media', 'edad media', 'moyen âge', 'moyen-âge', 'moyen age', 'mittelalter',
   'middle ages', 'dark ages', 'idade das trevas', 'edad oscura', 'feudal', 'medioevo',
   // personagens e grupos
@@ -14,15 +14,24 @@ const KEYWORDS = [
   'joana d', 'juana de arco', "jeanne d'arc", 'jeanne d’arc', 'joan of arc', 'saladin', 'saladino', 'el cid', 'barbarossa', 'barba ruiva',
   'william wallace', 'guillaume le conquérant', 'william the conqueror', 'átila', 'attila', 'artur', 'arthur', 'merlin', 'excalibur',
   // lugares e coisas
-  'castel', 'castill', 'château', 'chateau', 'burg', 'castle', 'fortaleza', 'forteresse', 'fortress', 'catedral', 'cathédrale', 'kathedrale', 'cathedral',
-  'armadura', 'armure', 'rüstung', 'armor', 'armour', 'espada', 'épée', 'schwert', 'sword', 'cerco', 'asedio', 'siège', 'belagerung', 'siege',
-  'peste', 'plague', 'pest', 'reino', 'royaume', 'königreich', 'kingdom', 'rei ', 'reis ', 'rey ', 'reyes', 'roi ', 'rois ', 'könig', 'king',
-  'rainha', 'reina', 'reine', 'königin', 'queen', 'princes', 'prinz', 'duque', 'duc ', 'herzog', 'duke', 'conde ', 'comte', 'graf ', 'earl',
+  'castel', 'castill', 'château', 'chateau', 'burgen', 'ritterburg', 'castle', 'catedral', 'cathédrale', 'kathedrale', 'cathedral',
+  'armadura', 'armure', 'rüstung', 'armor', 'armour', 'cerco', 'asedio', 'siège', 'belagerung', 'siege', 'peste', 'plague', 'schwarze tod',
   'guerra dos cem', 'guerra de los cien', 'guerre de cent', 'hundertjährig', 'hundred years', 'reconquista', 'hastings', 'agincourt', 'azincourt',
-  'século x', 'siglo x', 'siècle', 'jahrhundert', 'century', 'império', 'imperio', 'empire', 'reich',
-  'constantinopla', 'constantinople', 'konstantinopel', 'jerusalém', 'jerusalén', 'jérusalem', 'jerusalem',
-  'batalha', 'batalla', 'bataille', 'schlacht', 'battle', 'guerreir', 'guerrer', 'guerrier', 'krieger', 'warrior', 'arqueir', 'arquer', 'archer', 'bogenschütz'
+  'século xi', 'século xii', 'século xiv', 'século xv', 'siglo xi', 'siglo xii', 'siglo xiv', 'siglo xv', 'xiie siècle', 'xiiie', 'xive', 'xve siècle',
+  '12. jahrhundert', '13. jahrhundert', '14. jahrhundert', '15. jahrhundert', '12th century', '13th century', '14th century', '15th century',
+  'constantinopla', 'constantinople', 'konstantinopel', 'arqueir', 'arquer', 'archer', 'bogenschütz', 'longbow', 'trebuchet', 'trabuco', 'trébuchet', 'besta ',
+  'lepra', 'lèpre', 'leper', 'ordál', 'ordalie', 'ordeal', 'gottesurteil', 'justa', 'joute', 'turnier', 'jousting', 'escudeiro', 'escudero', 'écuyer', 'knappe', 'squire'
 ];
+
+// Palavras genéricas: só contam junto com as fortes
+const WEAK = ['rei ', 'reis ', 'rey ', 'reyes', 'roi ', 'rois ', 'könig', 'king', 'rainha', 'reina', 'reine', 'queen', 'reino', 'royaume', 'kingdom',
+  'império', 'imperio', 'empire', 'reich', 'espada', 'épée', 'schwert', 'sword', 'batalha', 'batalla', 'bataille', 'schlacht', 'battle',
+  'guerreir', 'guerrer', 'guerrier', 'krieger', 'warrior', 'burg', 'fortaleza', 'forteresse', 'fortress', 'duque', 'herzog', 'duke', 'conde ', 'comte', 'graf ',
+  'história', 'historia', 'histoire', 'geschichte', 'history', 'antigo', 'antiguo', 'ancien', 'früher', 'ancient', 'século', 'siglo', 'siècle', 'jahrhundert', 'century'];
+
+// Ficção/recaps (anime, manhwa, "reencarnei como…") e outros nichos
+const EXCLUDE = ['reincarn', 'reencarn', 'réincarn', 'reborn', 'renac', 'renasc', 'wiedergeboren', 'manhwa', 'manga', 'anime', 'donghua', 'what if you', 'system',
+  'sistema', 'système', 'cultivat', 'cultiv', 'novela', 'drama', 'minecraft', 'roblox', 'fortnite', 'gameplay', 'let\'s play'];
 
 module.exports = {
   id: 'idade-media',
@@ -31,7 +40,9 @@ module.exports = {
   outFile: 'idade-media.html',
   theme: { font: 'Cinzel', fontWeight: 700, accentLight: '#7a4b12', accentSoftLight: '#f6ecdc', accentDark: '#e0b25c', accentSoftDark: '#2b2213' },
   keywords: KEYWORDS,
-  minTitleRatio: 0.4,
+  weakKeywords: WEAK,
+  excludeKeywords: EXCLUDE,
+  minTitleRatio: 0.35,
   languages: {
     pt: {
       label: 'Português', gl: 'BR',
