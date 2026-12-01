@@ -6,7 +6,7 @@ museus etc. Só traz licenças que permitem uso comercial e modificação (canal
 Reserva: API do Wikimedia Commons.
 
 Uso:
-  python3 fetch_images.py consultas.json pasta_saida [--n 3] [--fonte commons]
+  python3 fetch_images.py consultas.json pasta_saida [--n 3] [--fonte commons|cleveland|aic|openverse]
 
 consultas.json = {"id_da_cena": "termo de busca em inglês", ...}
 ou {"id": "File:Nome exato no Commons.jpg"} para baixar direto, sem busca.
@@ -93,6 +93,35 @@ def direct(q, n):
     return [{"title": "File:" + name.replace("_", " "), "url": url, "page": f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}",
              "artist": "", "license": "ver página do arquivo", "source": "wikimedia"}]
 
+def cleveland(q, n):
+    """Cleveland Museum of Art Open Access (CC0, sem chave). Bom para manuscritos, pinturas e objetos."""
+    params = {"q": q, "cc0": 1, "has_image": 1, "limit": 30}
+    data = json.loads(get("https://openaccess-api.clevelandart.org/api/artworks/?" + urllib.parse.urlencode(params)))
+    out = []
+    for r in data.get("data", []):
+        im = (r.get("images") or {}).get("print") or (r.get("images") or {}).get("web") or {}
+        if not im.get("url") or int(im.get("width") or 0) < 1000: continue
+        out.append({"title": f'{r.get("title")} ({r.get("creation_date") or ""})', "url": im["url"], "page": r.get("url"),
+                    "artist": "; ".join(c.get("description", "") for c in (r.get("creators") or []))[:120], "license": "CC0", "source": "cleveland"})
+        if len(out) >= n: break
+    return out
+
+def aic(q, n):
+    """Art Institute of Chicago (domínio público, sem chave). Imagem via IIIF em 1686 px."""
+    params = {"q": q, "query[term][is_public_domain]": "true", "limit": 40,
+              "fields": "id,title,image_id,date_display,artist_display,thumbnail"}
+    data = json.loads(get("https://api.artic.edu/api/v1/artworks/search?" + urllib.parse.urlencode(params)))
+    out = []
+    for r in data.get("data", []):
+        th = r.get("thumbnail") or {}
+        if not r.get("image_id") or max(th.get("width") or 0, th.get("height") or 0) < 1200: continue
+        out.append({"title": f'{r.get("title")} ({r.get("date_display") or ""})',
+                    "url": f'https://www.artic.edu/iiif/2/{r["image_id"]}/full/1686,/0/default.jpg',
+                    "page": f'https://www.artic.edu/artworks/{r["id"]}', "artist": (r.get("artist_display") or "")[:120],
+                    "license": "Dominio público (CC0)", "source": "aic"})
+        if len(out) >= n: break
+    return out
+
 def save_resized(data, path):
     """Grava como JPG com no máx. 1920 px de largura (usa ffmpeg, já exigido pela skill)."""
     tmp = path + ".src"
@@ -107,7 +136,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     # --fonte commons|openverse escolhe quem é consultado primeiro (útil quando uma delas limita os pedidos)
     first = sys.argv[sys.argv.index("--fonte") + 1] if "--fonte" in sys.argv else "openverse"
-    order = (commons, openverse) if first == "commons" else (openverse, commons)
+    order = {"commons": (commons, openverse), "cleveland": (cleveland,), "aic": (aic,), "openverse": (openverse, commons)}[first]
     cpath = os.path.join(outdir, "creditos.json")
     credits = json.load(open(cpath)) if os.path.exists(cpath) else {}
     for sid, q in queries.items():

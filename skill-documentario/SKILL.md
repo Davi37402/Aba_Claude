@@ -45,6 +45,8 @@ Regras de planejamento:
 3. **Olhe as candidatas** (abra as imagens) e escolha a melhor de cada cena; copie para `img/` com o nome usado no cenas.json. Descarte imagens com texto moderno, marca d'água, baixa resolução ou anacronismo grosseiro.
 4. O `creditos.json` traz autor e licença — inclua na descrição do vídeo.
 - Se a API devolver erro 429 (limite de requisições), o script espera sozinho; se persistir, troque a fonte com `--fonte commons` ou rode de novo mais tarde (ele pula o que já baixou).
+- **Fontes** (`--fonte`): `commons` (Wikimedia, maior acervo), `cleveland` (Cleveland Museum of Art, CC0) e `aic` (Art Institute of Chicago, domínio público) — museus não limitam pedidos e têm manuscritos, gravuras (Dürer, Bruegel) e pinturas. Combine as três para ter variedade: meta de **1 imagem diferente a cada ~25–30 s de vídeo**, cada imagem no máximo 3–4 vezes.
+- Busca em museus traz obras de outras épocas: revise o contact sheet e descarte anacronismos fortes (ex.: pintura do séc. XIX num vídeo medieval).
 - Vídeo longo: use poucas imagens fortes reaproveitadas com enquadramentos diferentes (a referência faz isso) e complete com cartelas, listas, mapas e animações de fogo/fumaça.
 
 ### 5. Mapas (se houver cena `map`)
