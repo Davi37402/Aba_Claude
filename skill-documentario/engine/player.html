@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Player</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="stage"></div>
+<audio id="aud"></audio>
+<script src="engine.js"></script>
+<script>
+// player.html?project=/caminho/absoluto/projeto/project.js            → modo render (o renderizador chama Engine.seek)
+// player.html?project=/caminho/absoluto/projeto/project.js&preview=1  → toca com áudio no navegador (clique para iniciar)
+const q = new URLSearchParams(location.search);
+const src = q.get('project');
+const baseUrl = src.replace(/[^\/]*$/, '');
+const sc = document.createElement('script');
+sc.src = src.startsWith('/') ? 'file://' + src : src;
+sc.onload = async () => {
+  await Engine.init(window.PROJECT, sc.src.replace(/[^\/]*$/, ''));
+  if (q.get('preview')) {
+    const st = document.getElementById('stage');
+    const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `scale(${k})`; };
+    fit(); addEventListener('resize', fit);
+    const a = document.getElementById('aud'); a.src = sc.src.replace(/[^\/]*$/, '') + PROJECT.audio;
+    document.body.onclick = () => a.paused ? a.play() : a.pause();
+    const loop = () => { Engine.seek(a.currentTime); requestAnimationFrame(loop); }; loop();
+  }
+};
+document.head.appendChild(sc);
+</script>
+</body></html>

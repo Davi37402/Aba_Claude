@@ -1,0 +1,537 @@
+{
+ "fps": 30,
+ "lang": "es",
+ "audio": "narracion.wav",
+ "fade": 0.3,
+ "captionWords": 5,
+ "overlays": [
+  {
+   "type": "subscribe",
+   "start": 43.2,
+   "end": 48.6,
+   "name": "Tu canal",
+   "handle": "@tucanal",
+   "initials": "TC"
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0,
+   "type": "image",
+   "src": "img/aldea.jpg",
+   "tag": "Inglaterra medieval",
+   "kb": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.1,
+     -2,
+     -1
+    ]
+   }
+  },
+  {
+   "start": "alrededor",
+   "type": "title",
+   "kicker": "Inglaterra",
+   "title": "Año 1300",
+   "sub": "plena Edad Media"
+  },
+  {
+   "start": "el frío",
+   "type": "image",
+   "src": "img/cabanas.jpg",
+   "kb": {
+    "from": [
+     1.25,
+     4,
+     4
+    ],
+    "to": [
+     1.45,
+     6,
+     5
+    ]
+   }
+  },
+  {
+   "start": "el suelo",
+   "type": "image",
+   "effect": "fire",
+   "fire": {
+    "x": 50,
+    "y": 92,
+    "w": 520
+   }
+  },
+  {
+   "start": "afuera",
+   "type": "image",
+   "src": "img/trilla.jpg",
+   "tag": "Salterio de Luttrell · c. 1330",
+   "kb": {
+    "from": [
+     1.12,
+     3,
+     0
+    ],
+    "to": [
+     1.12,
+     -3,
+     0
+    ]
+   }
+  },
+  {
+   "start": "cuidar",
+   "type": "image",
+   "src": "img/ovejas.jpg",
+   "tag": "Salterio de Luttrell · c. 1330",
+   "kb": {
+    "from": [
+     1.15,
+     6,
+     0
+    ],
+    "to": [
+     1.02,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "start": "pero antes",
+   "type": "title",
+   "kicker": "Antes de salir",
+   "title": "Primero,\ncomer"
+  },
+  {
+   "start": "no tienes",
+   "type": "list",
+   "kicker": "Lo que no existía",
+   "items": [
+    {
+     "text": "Nevera",
+     "at": "nevera",
+     "strike": "+0.7"
+    },
+    {
+     "text": "Supermercado",
+     "at": "supermercado",
+     "strike": "+0.8"
+    },
+    {
+     "text": "Decenas de productos",
+     "at": "decenas",
+     "strike": "+1.2"
+    }
+   ]
+  },
+  {
+   "start": "lo que vas",
+   "type": "image",
+   "src": "img/cosecha.jpg",
+   "tag": "Cosecha",
+   "kb": {
+    "from": [
+     1.0,
+     0,
+     4
+    ],
+    "to": [
+     1.12,
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "start": "conseguido",
+   "type": "list",
+   "kicker": "Todo dependía de",
+   "items": [
+    {
+     "text": "Cultivar",
+     "at": 0
+    },
+    {
+     "text": "Conseguir",
+     "at": 0.15
+    },
+    {
+     "text": "Conservar",
+     "at": "conservar"
+    }
+   ]
+  },
+  {
+   "start": "en muchas",
+   "type": "list",
+   "kicker": "La dieta campesina",
+   "items": [
+    {
+     "text": "Pan",
+     "at": "pan"
+    },
+    {
+     "text": "Cereales",
+     "at": "cereales"
+    },
+    {
+     "text": "Verduras",
+     "at": "verduras"
+    },
+    {
+     "text": "Potaje espeso",
+     "at": "espesa"
+    }
+   ]
+  },
+  {
+   "start": "cocina lentamente",
+   "type": "image",
+   "tag": "Potaje",
+   "effect": "fire",
+   "fire": {
+    "x": 50,
+    "y": 96,
+    "w": 380,
+    "pot": true
+   }
+  },
+  {
+   "start": "si tienes",
+   "type": "image",
+   "src": "img/ovejas.jpg",
+   "tag": "Leche y queso · Salterio de Luttrell",
+   "kb": {
+    "from": [
+     1.5,
+     -14,
+     2
+    ],
+    "to": [
+     1.6,
+     -17,
+     2
+    ]
+   }
+  },
+  {
+   "start": "no parece",
+   "type": "image",
+   "src": "img/cosecha.jpg",
+   "kb": {
+    "from": [
+     1.35,
+     0,
+     10
+    ],
+    "to": [
+     1.08,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "start": "fuerzas para",
+   "type": "title",
+   "kicker": "La diferencia entre",
+   "title": "Fuerza\no hambre",
+   "under": {
+    "type": "image",
+    "src": "img/cosecha.jpg",
+    "kb": {
+     "from": [
+      1.08,
+      0,
+      6
+     ],
+     "to": [
+      1.05,
+      0,
+      6
+     ]
+    }
+   },
+   "dim": 0.7
+  },
+  {
+   "start": "ahora imagina",
+   "type": "title",
+   "kicker": "Ahora imagina",
+   "title": "Otra escena",
+   "dip": 0.7
+  },
+  {
+   "start": "a pocos",
+   "type": "map",
+   "map": "mapa_inglaterra.json",
+   "tag": "A pocos kilómetros",
+   "cam": {
+    "from": [
+     1.6,
+     1000,
+     720
+    ],
+    "to": [
+     9,
+     1042,
+     777
+    ],
+    "at": 0,
+    "dur": 1.6
+   },
+   "labels": [
+    {
+     "text": "Inglaterra",
+     "xy": [
+      1080,
+      680
+     ],
+     "until": 0.5
+    }
+   ],
+   "pins": [
+    {
+     "id": "aldea",
+     "label": "Aldea",
+     "at": 1.0
+    },
+    {
+     "id": "castillo",
+     "label": "Castillo",
+     "sub": "el señor",
+     "at": "distancia",
+     "side": "left"
+    }
+   ],
+   "route": {
+    "from": "aldea",
+    "to": "castillo",
+    "at": 1.2,
+    "dur": 0.6
+   }
+  },
+  {
+   "start": "dentro del",
+   "type": "image",
+   "src": "img/castillo.jpg",
+   "tag": "Castillo de Stokesay · c. 1290",
+   "kb": {
+    "from": [
+     1.0,
+     0,
+     1
+    ],
+    "to": [
+     1.1,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "start": "una mesa",
+   "type": "image",
+   "src": "img/banquete.jpg",
+   "tag": "Banquete",
+   "kb": {
+    "from": [
+     1.3,
+     6,
+     -10
+    ],
+    "to": [
+     1.3,
+     -6,
+     -10
+    ]
+   }
+  },
+  {
+   "start": "quesos",
+   "type": "list",
+   "kicker": "En la mesa del señor",
+   "items": [
+    {
+     "text": "Pan blanco",
+     "at": 0
+    },
+    {
+     "text": "Carnes · Pescados",
+     "at": 0.2
+    },
+    {
+     "text": "Quesos · Frutas",
+     "at": "frutas"
+    },
+    {
+     "text": "Platos elaborados",
+     "at": "preparaciones"
+    }
+   ]
+  },
+  {
+   "start": "los sirvientes",
+   "type": "image",
+   "src": "img/sirvientes.jpg",
+   "tag": "Salterio de Luttrell · c. 1330",
+   "kb": {
+    "from": [
+     1.55,
+     3,
+     -12
+    ],
+    "to": [
+     1.55,
+     -3,
+     -12
+    ]
+   }
+  },
+  {
+   "start": "allí",
+   "type": "title",
+   "kicker": "Allí, la comida",
+   "title": "No era solo\nsobrevivir"
+  },
+  {
+   "start": "también representa",
+   "type": "list",
+   "kicker": "La comida era",
+   "items": [
+    {
+     "text": "Riqueza",
+     "at": "riqueza"
+    },
+    {
+     "text": "Posición social",
+     "at": "posición"
+    },
+    {
+     "text": "Poder",
+     "at": "poder"
+    }
+   ]
+  },
+  {
+   "start": "ambas",
+   "type": "split",
+   "tag": "Año 1300",
+   "left": {
+    "src": "img/cosecha.jpg",
+    "label": "Campesino",
+    "kb": {
+     "from": [
+      1.1,
+      0,
+      6
+     ],
+     "to": [
+      1.18,
+      0,
+      6
+     ]
+    }
+   },
+   "right": {
+    "src": "img/banquete.jpg",
+    "label": "Señor",
+    "kb": {
+     "from": [
+      1.5,
+      0,
+      -10
+     ],
+     "to": [
+      1.6,
+      0,
+      -10
+     ]
+    }
+   }
+  },
+  {
+   "start": "y lo más",
+   "type": "title",
+   "title": "No era solo\nla comida",
+   "dim": 0.72,
+   "under": {
+    "type": "split",
+    "static": true,
+    "left": {
+     "src": "img/cosecha.jpg",
+     "label": "",
+     "kb": {
+      "from": [
+       1.18,
+       0,
+       6
+      ],
+      "to": [
+       1.22,
+       0,
+       6
+      ]
+     }
+    },
+    "right": {
+     "src": "img/banquete.jpg",
+     "label": "",
+     "kb": {
+      "from": [
+       1.6,
+       0,
+       -10
+      ],
+      "to": [
+       1.64,
+       0,
+       -10
+      ]
+     }
+    }
+   }
+  },
+  {
+   "start": "también estaba",
+   "type": "bars",
+   "legend": [
+    "Campesino",
+    "Señor"
+   ],
+   "rows": [
+    {
+     "label": "Cantidad",
+     "a": 32,
+     "b": 92,
+     "at": "cantidad"
+    },
+    {
+     "label": "Calidad",
+     "a": 26,
+     "b": 88,
+     "at": "calidad"
+    },
+    {
+     "label": "Variedad",
+     "a": 20,
+     "b": 95,
+     "at": "variedad"
+    },
+    {
+     "label": "Seguridad",
+     "a": 15,
+     "b": 85,
+     "at": "seguridad"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "aldea.jpg": {
+  "title": "Cosmeston Medieval Village",
+  "url": "https://live.staticflickr.com/65535/52693500077_4ef05f4bc4_b.jpg",
+  "page": "https://www.flickr.com/photos/45767493@N00/52693500077",
+  "artist": "Capt' Gorgeous",
+  "license": "BY 2.0",
+  "source": "flickr"
+ },
+ "cabanas.jpg": {
+  "title": "Cosmeston Medieval Village (4759)",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cosmeston_Medieval_Village_%284759%29.jpg",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=47647842",
+  "artist": "Nilfanion",
+  "license": "BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "trilla.jpg": {
+  "title": "File:Two men threshing sheaf - Luttrell Psalter (c.1325-1335), f.74v - BL Add MS 42130 (cropped).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Two_men_threshing_sheaf_-_Luttrell_Psalter_%28c.1325-1335%29%2C_f.74v_-_BL_Add_MS_42130_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=60752416",
+  "artist": "",
+  "license": "CC0 1.0",
+  "source": "wikimedia"
+ },
+ "ovejas.jpg": {
+  "title": "File:Sheep pen (Luttrell Psalter).png",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Sheep_pen_%28Luttrell_Psalter%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheep_pen_(Luttrell_Psalter).png",
+  "artist": "See en:Luttrell Psalter",
+  "license": "Public domain"
+ },
+ "cosecha.jpg": {
+  "title": "File:28-estate,Taccuino Sanitatis, Casanatense 4182..jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/28-estate%2CTaccuino_Sanitatis%2C_Casanatense_4182..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:28-estate,Taccuino_Sanitatis,_Casanatense_4182..jpg",
+  "artist": "unknown master",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "castillo.jpg": {
+  "title": "File:Stokesay Castle from the west.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Stokesay_Castle_from_the_west.jpg/1920px-Stokesay_Castle_from_the_west.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Stokesay_Castle_from_the_west.jpg",
+  "artist": "DeFacto",
+  "license": "CC BY-SA 4.0"
+ },
+ "banquete.jpg": {
+  "title": "File:Les Très Riches Heures du duc de Berry - Janvier.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_-_Janvier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_-_Janvier.jpg",
+  "artist": "Limbourg brothers",
+  "license": "Public domain"
+ },
+ "sirvientes.jpg": {
+  "title": "Sir Geoffrey Luttrell at table - Luttrell Psalter (c.1325-1335), f.208 - BL Add MS 42130",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Sir_Geoffrey_Luttrell_at_table_-_Luttrell_Psalter_%28c.1325-1335%29%2C_f.208_-_BL_Add_MS_42130.jpg/1280px-Sir_Geoffrey_Luttrell_at_table_-_Luttrell_Psalter_%28c.1325-1335%29%2C_f.208_-_BL_Add_MS_42130.jpg",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=31452435",
+  "artist": "",
+  "license": "CC0 1.0",
+  "source": "wikimedia"
+ }
+}

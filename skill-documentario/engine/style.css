@@ -1,0 +1,86 @@
+/* Estilo visual do motor — baseado no vídeo de referência (documentário sombrio, quente, legenda karaokê). */
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-style:italic;font-weight:400;src:url(fonts/lora-latin-400-italic.woff2) format('woff2')}
+
+:root{
+  --cream:#f4e7d2;      /* títulos */
+  --orange:#f2a127;     /* palavra ativa, kicker, destaques */
+  --grey:#bcab97;       /* subtítulos */
+  --ember:#7c2613;      /* brilho vermelho das cartelas */
+  --land:#4a3d31; --sea:#141a1f; --water:#2f6f88;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#0b0806;font-family:Inter,sans-serif;transform-origin:0 0}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
+.scene canvas,.layer{position:absolute;inset:0;width:100%;height:100%}
+
+/* imagem com Ken Burns + correção de cor quente/dessaturada */
+.kb{position:absolute;inset:0;overflow:hidden}
+.kb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;
+  filter:saturate(.78) sepia(.14) contrast(1.06) brightness(.9)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 45%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.dim{position:absolute;inset:0;background:#0b0806}
+
+/* fundo das cartelas: quase preto com brasa vermelha embaixo */
+.ember{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 92%,var(--ember) 0%,rgba(60,20,10,.55) 45%,rgba(11,8,6,0) 80%),#0e0a08}
+
+/* textos das cartelas */
+.kicker{position:absolute;left:0;right:0;text-align:center;color:var(--orange);font-weight:800;font-size:30px;letter-spacing:.22em;text-transform:uppercase}
+.title{position:absolute;left:6%;right:6%;text-align:center;color:var(--cream);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.sub{position:absolute;left:0;right:0;text-align:center;color:var(--grey);font-weight:500;font-size:34px}
+.list{position:absolute;left:5%;right:5%;text-align:center;color:var(--cream);font-weight:900;text-transform:uppercase;font-size:78px;line-height:1.08}
+.list .it{display:block;position:relative;width:max-content;margin:0 auto}
+.list .strike{position:absolute;left:-2%;right:-2%;top:52%;height:9px;background:var(--orange);transform-origin:0 50%;border-radius:4px}
+
+/* etiqueta superior */
+.tag{position:absolute;top:52px;left:50%;transform:translateX(-50%);background:rgba(16,11,8,.86);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:25px;letter-spacing:.04em;padding:9px 20px;border-radius:5px;white-space:nowrap;text-transform:uppercase}
+
+/* legendas karaokê */
+#captions{position:absolute;z-index:100;left:10%;right:10%;bottom:86px;text-align:center;font-weight:800;font-size:48px;line-height:1.2;color:#fff;text-transform:uppercase;
+  text-shadow:0 0 10px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.9)}
+#captions .w{display:inline}
+#captions .on{color:var(--orange)}
+
+/* mapa */
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%)}
+.pin .dot{width:26px;height:26px;border-radius:50%;background:#e2553f;border:4px solid #f4e7d2;box-shadow:0 0 0 6px rgba(226,85,63,.25)}
+.pin .lbl{position:absolute;left:30px;top:50%;transform:translateY(-50%);background:rgba(16,11,8,.9);border:1.5px solid rgba(255,255,255,.4);border-radius:5px;padding:8px 16px;white-space:nowrap}
+.pin .lbl b{display:block;color:#fff;font-weight:800;font-size:26px;text-transform:uppercase}
+.pin .lbl i{display:block;color:var(--grey);font-style:normal;font-size:20px;font-weight:500}
+.pin.left .lbl{left:auto;right:30px}
+.maplabel{position:absolute;transform:translate(-50%,-50%);color:rgba(244,231,210,.55);font-weight:800;font-size:30px;letter-spacing:.3em;text-transform:uppercase}
+
+/* tela dividida */
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.half .lab{position:absolute;left:0;right:0;bottom:250px;text-align:center;color:#fff;font-weight:900;font-size:64px;text-transform:uppercase;text-shadow:0 4px 24px #000}
+.divider{position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;background:var(--orange)}
+
+/* barras comparativas */
+.bars{position:absolute;left:12%;right:12%;top:150px;display:grid;gap:42px}
+.row{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:40px}
+.row .lab{color:var(--cream);font-weight:900;font-size:52px;text-transform:uppercase}
+.row .tr{display:grid;gap:12px}
+.row .b{height:30px;border-radius:15px;transform-origin:0 50%}
+.legend{position:absolute;left:0;right:0;top:760px;text-align:center;color:var(--grey);font-size:30px;font-weight:500}
+.legend b{display:inline-block;width:28px;height:14px;border-radius:7px;margin:0 10px 0 26px;vertical-align:middle}
+
+/* citação */
+.quote{position:absolute;left:18%;right:18%;top:36%;text-align:center;color:#ecdfcb;font-family:Lora,serif;font-style:italic;font-size:52px;line-height:1.35}
+.qref{position:absolute;left:0;right:0;text-align:center;color:var(--orange);font-weight:800;font-size:24px;letter-spacing:.2em;text-transform:uppercase}
+
+/* pop-up de inscrição */
+#subscribe{position:absolute;z-index:101;left:60px;bottom:200px;display:flex;align-items:center;gap:18px;background:rgba(15,15,15,.88);border-radius:60px;padding:14px 22px 14px 14px;opacity:0;color:#fff}
+#subscribe .av{width:64px;height:64px;border-radius:50%;background:#c4302b;display:grid;place-items:center;font-weight:900;font-size:28px}
+#subscribe .nm b{display:block;font-weight:800;font-size:26px}
+#subscribe .nm i{display:block;font-style:normal;color:#aaa;font-size:19px}
+#subscribe .btn{border-radius:40px;padding:12px 24px;font-weight:800;font-size:22px}
+#subscribe .bell{width:30px;height:30px}
+#cursor{position:absolute;z-index:102;width:34px;height:34px;opacity:0}
+
+#grain{position:absolute;z-index:103;inset:0;width:100%;height:100%;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#fadeblack{position:absolute;z-index:104;inset:0;background:#000;opacity:0;pointer-events:none}
