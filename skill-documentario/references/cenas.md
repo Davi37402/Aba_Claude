@@ -46,6 +46,7 @@ O `cenas.json` descreve o vídeo inteiro. `scripts/build_project.py` transforma 
 - X positivo move a imagem para a direita (mostra o lado esquerdo); **Y negativo sobe a imagem (mostra a parte de baixo)**, Y positivo mostra o topo.
 - Deslocamento máximo sem borda preta: `(1 − 1/escala) / 2 × 100` (escala 1.2 → 8%; 1.5 → 16%; 1.6 → 18%).
 - Imagem com texto/margem no topo (manuscritos): escala maior e Y negativo para esconder.
+- **Imagem vertical** (páginas de manuscrito, retratos): o corte 16:9 mostra só a faixa do meio. Use `"pos": [70, 90]` dentro de `kb` para escolher a faixa vertical (0 = topo, 100 = base) e fazer um *tilt* lento de 70% até 90%. Ex.: camponeses na base de uma página de calendário.
 - `effect: "smoke"` — fumaça animada em código saindo do ponto `x,y` (% da tela).
 - `effect: "fire"`, `"fire": {"x": 50, "y": 92, "w": 520}` — fogo de lareira animado em código (chamas, brasas, luz tremulando e fumaça). Com `"pot": true` desenha um caldeirão borbulhando sobre o fogo. Sem `src`, o fundo é escuro com brasa; com `src` + `"dim": 0.7`, o fogo aparece sobre a foto escurecida.
 - Use essas animações quando não houver boa imagem livre para a cena (interiores, objetos do dia a dia).

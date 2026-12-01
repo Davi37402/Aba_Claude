@@ -9,6 +9,7 @@ Uso:
   python3 fetch_images.py consultas.json pasta_saida [--n 3] [--fonte commons]
 
 consultas.json = {"id_da_cena": "termo de busca em inglês", ...}
+ou {"id": "File:Nome exato no Commons.jpg"} para baixar direto, sem busca.
 Para cada cena baixa até N candidatas (id_1.jpg, id_2.jpg…) redimensionadas para 1920 px
 e grava creditos.json (título, autor, licença, link) — use na descrição do vídeo.
 """
@@ -82,6 +83,16 @@ def commons(q, n):
         if len(out) >= n: break
     return out
 
+def direct(q, n):
+    """Consulta "File:Nome exato.jpg" → baixa direto do Wikimedia sem usar a API de busca
+    (o endereço é calculado pelo md5 do nome). Útil quando a busca está limitando pedidos."""
+    import hashlib
+    name = q[5:].strip().replace(" ", "_")
+    h = hashlib.md5(name.encode()).hexdigest()
+    url = f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(name)}"
+    return [{"title": "File:" + name.replace("_", " "), "url": url, "page": f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}",
+             "artist": "", "license": "ver página do arquivo", "source": "wikimedia"}]
+
 def save_resized(data, path):
     """Grava como JPG com no máx. 1920 px de largura (usa ffmpeg, já exigido pela skill)."""
     tmp = path + ".src"
@@ -103,7 +114,7 @@ def main():
         if all(os.path.exists(os.path.join(outdir, f"{sid}_{i}.jpg")) for i in range(1, n + 1)):
             print(f"{sid}: já baixado, pulando"); continue
         res = []
-        for fn_search in order:
+        for fn_search in ((direct,) if q.startswith("File:") else order):
             try:
                 res = fn_search(q, n)
             except Exception as e:

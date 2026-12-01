@@ -26,6 +26,7 @@
     return p => {
       const s = lerp(kb.from[0], kb.to[0], p), x = lerp(kb.from[1], kb.to[1], p), y = lerp(kb.from[2], kb.to[2], p);
       img.style.transform = `scale(${s}) translate(${x}%,${y}%)`;
+      if (kb.pos) img.style.objectPosition = `50% ${lerp(kb.pos[0], kb.pos[1], p)}%`;   // tilt em imagem vertical: [y inicial %, y final %]
     };
   }
 
