@@ -64,7 +64,8 @@ def main():
             maps[s["map"]] = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), s["map"])))
     for o in cfg.get("overlays", []):
         for k in ("start", "end"):
-            if isinstance(o.get(k), str): o[k] = round(W.find(o[k]), 3)
+            if isinstance(o.get(k), str): o[k] = round(W.find(o[k], o.get("after", 0)), 3)
+        if "dur" in o: o["end"] = round(o["start"] + o["dur"], 3)   # "start": "palavra", "dur": 5.4
     P = {k: v for k, v in cfg.items() if k not in ("scenes", "lead")}
     P.update({"duration": duration, "scenes": scenes, "maps": maps, "words": W.w})
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)

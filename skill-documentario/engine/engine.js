@@ -144,6 +144,12 @@
         d(T);
         const p = easeOut(prog(l, .05, .5));
         t.style.transform = `scale(${lerp(.965, 1, p) + l * .004})`; t.style.opacity = p;
+        if (s.count) {                      // número contando: {"from":0,"to":80,"suffix":"%","dur":1.4}
+          const c = s.count, q = easeOut(prog(l, c.at || 0, c.dur || 1.4));
+          const v = lerp(c.from || 0, c.to, q), dec = c.decimals || 0;
+          const txt = v.toLocaleString(c.locale || 'es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: c.to >= 10000 });
+          t.textContent = (c.prefix || '') + txt + (c.suffix || '');
+        }
         if (k) k.style.opacity = easeOut(prog(l, .15, .5));
         if (sb) sb.style.opacity = easeOut(prog(l, .3, .5));
       };
@@ -239,16 +245,23 @@
       $('div', 'ember', el); const d = dust(el, s.seed || 9);
       const box = $('div', 'bars', el);
       const rows = s.rows.map(r => {
-        const row = $('div', 'row', box, `<div class="lab">${r.label}</div><div class="tr"><div class="b" style="width:${r.a}%;background:#a8998a"></div><div class="b" style="width:${r.b}%;background:var(--orange)"></div></div>`);
+        const single = r.b == null;
+        const inner = single
+          ? `<div class="one"><div class="b" style="width:${r.a}%;background:${r.color || 'var(--orange)'}"></div><span class="val">${r.value || ''}</span></div>`
+          : `<div class="b" style="width:${r.a}%;background:#a8998a"></div><div class="b" style="width:${r.b}%;background:var(--orange)"></div>`;
+        const row = $('div', 'row', box, `<div class="lab">${r.label}</div><div class="tr">${inner}</div>`);
         return { row, r, bs: row.querySelectorAll('.b') };
       });
+      tagEl(el, s.tag);
+      if (s.rows.length <= 3) box.style.top = (540 - s.rows.length * 70) + 'px';   // poucas linhas: centraliza
       if (s.legend) $('div', 'legend', el, `<b style="background:#a8998a"></b>${s.legend[0]}<b style="background:var(--orange)"></b>${s.legend[1]}`);
       return (l, dd, T) => {
         d(T);
         for (const { row, r, bs } of rows) {
           const p = easeOut(prog(l, r.at, .7));
           row.style.opacity = clamp(p * 3); bs[0].style.transform = `scaleX(${p})`;
-          bs[1].style.transform = `scaleX(${easeOut(prog(l, r.at + .15, .8))})`;
+          if (bs[1]) bs[1].style.transform = `scaleX(${easeOut(prog(l, r.at + .15, .8))})`;
+          const val = row.querySelector('.val'); if (val) val.style.opacity = prog(l, r.at + .5, .3);
         }
       };
     },
@@ -305,7 +318,7 @@
   /* ---------------- overlays globais ---------------- */
   let subEl, cursorEl, grainC, grainTiles = [], fadeEl;
   function setupOverlays() {
-    const o = (P.overlays || []).find(x => x.type === 'subscribe');
+    const subs = (P.overlays || []).filter(x => x.type === 'subscribe'), o = subs[0];
     if (o) {
       const lang = P.lang || 'es';
       const txt = { es: ['SUSCRIBIRSE', 'SUSCRITO ✓'], pt: ['INSCREVER-SE', 'INSCRITO ✓'], en: ['SUBSCRIBE', 'SUBSCRIBED ✓'] }[lang];
@@ -313,7 +326,7 @@
       subEl.innerHTML = `<div class="av">${o.logo ? `<img src="${base + o.logo}">` : (o.initials || o.name.slice(0, 1)).toUpperCase()}</div><div class="nm"><b>${o.name}</b>${o.handle ? `<i>${o.handle}</i>` : ''}</div><div class="btn">${txt[0]}</div><svg class="bell" viewBox="0 0 24 24"><path fill="#fff" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>`;
       cursorEl = $('div', null, stage); cursorEl.id = 'cursor';
       cursorEl.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 2l16 10-7 1.5L16 21l-3 1.2-3-7.5L4 19z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>';
-      subEl._o = o; subEl._txt = txt;
+      subEl._subs = subs; subEl._txt = txt;
     }
     grainC = $('canvas', null, stage); grainC.id = 'grain'; grainC.width = 960; grainC.height = 540;
     const r = rng(99);
@@ -328,7 +341,7 @@
 
   function drawOverlays(t) {
     if (subEl) {
-      const o = subEl._o, l = t - o.start, d = o.end - o.start;
+      const o = subEl._subs.find(x => t >= x.start && t <= x.end) || subEl._subs[0], l = t - o.start, d = o.end - o.start;
       const pin = easeOut(prog(l, 0, .4)), pout = ease(prog(l, d - .4, .4));
       const vis = l >= 0 && l <= d;
       subEl.style.opacity = vis ? pin * (1 - pout) : 0;

@@ -66,6 +66,9 @@ html,body{background:#000;overflow:hidden}
 .row .lab{color:var(--cream);font-weight:900;font-size:52px;text-transform:uppercase}
 .row .tr{display:grid;gap:12px}
 .row .b{height:30px;border-radius:15px;transform-origin:0 50%}
+.row .one{display:flex;align-items:center;gap:24px}
+.row .one .b{flex:none}
+.row .val{color:var(--cream);font-weight:900;font-size:50px;white-space:nowrap}
 .legend{position:absolute;left:0;right:0;top:760px;text-align:center;color:var(--grey);font-size:30px;font-weight:500}
 .legend b{display:inline-block;width:28px;height:14px;border-radius:7px;margin:0 10px 0 26px;vertical-align:middle}
 

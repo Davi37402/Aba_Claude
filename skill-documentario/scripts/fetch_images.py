@@ -6,7 +6,7 @@ museus etc. Só traz licenças que permitem uso comercial e modificação (canal
 Reserva: API do Wikimedia Commons.
 
 Uso:
-  python3 fetch_images.py consultas.json pasta_saida [--n 3]
+  python3 fetch_images.py consultas.json pasta_saida [--n 3] [--fonte commons]
 
 consultas.json = {"id_da_cena": "termo de busca em inglês", ...}
 Para cada cena baixa até N candidatas (id_1.jpg, id_2.jpg…) redimensionadas para 1920 px
@@ -94,13 +94,16 @@ def main():
     queries = json.load(open(sys.argv[1]))
     outdir = sys.argv[2]; n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 3
     os.makedirs(outdir, exist_ok=True)
+    # --fonte commons|openverse escolhe quem é consultado primeiro (útil quando uma delas limita os pedidos)
+    first = sys.argv[sys.argv.index("--fonte") + 1] if "--fonte" in sys.argv else "openverse"
+    order = (commons, openverse) if first == "commons" else (openverse, commons)
     cpath = os.path.join(outdir, "creditos.json")
     credits = json.load(open(cpath)) if os.path.exists(cpath) else {}
     for sid, q in queries.items():
         if all(os.path.exists(os.path.join(outdir, f"{sid}_{i}.jpg")) for i in range(1, n + 1)):
             print(f"{sid}: já baixado, pulando"); continue
         res = []
-        for fn_search in (openverse, commons):
+        for fn_search in order:
             try:
                 res = fn_search(q, n)
             except Exception as e:

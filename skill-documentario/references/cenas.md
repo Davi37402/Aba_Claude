@@ -13,7 +13,7 @@ O `cenas.json` descreve o vídeo inteiro. `scripts/build_project.py` transforma 
   "captionWords": 5,            // máx. de palavras por bloco de legenda
   "lead": 0.12,                 // a cena começa X s antes da palavra-gatilho
   "fadeIn": 0.6, "fadeOut": 1.2,
-  "overlays": [ { "type": "subscribe", "start": 43.2, "end": 48.6, "name": "Nome do canal", "logo": "img/logo.png", "handle": "@canal" } ],  // logo redonda; sem logo usa "initials"
+  "overlays": [ { "type": "subscribe", "start": "cereales", "dur": 5.4, "name": "Nome do canal", "logo": "img/logo.png", "handle": "@canal" } ],  // pode haver vários; start = segundos ou palavra-gatilho; logo redonda (sem logo usa "initials")
   "scenes": [ ... ]
 }
 ```
@@ -55,6 +55,7 @@ O `cenas.json` descreve o vídeo inteiro. `scripts/build_project.py` transforma 
 {"start": "alrededor", "type": "title", "kicker": "Inglaterra", "title": "Año 1300", "sub": "plena Edad Media"}
 ```
 - Quebra de linha com `\n`. `size` opcional (px).
+- Número contando (estilo "417 °C" da referência): `"count": {"from": 0, "to": 80, "suffix": "%", "at": "80", "dur": 1.4}` — o título vira o número animado; `prefix`, `decimals` opcionais.
 - Sobre imagem escurecida: `"under": { cena image ou split }, "dim": 0.7`.
 
 ### list — lista empilhada
@@ -92,6 +93,7 @@ O `cenas.json` descreve o vídeo inteiro. `scripts/build_project.py` transforma 
   {"label": "Cantidad", "a": 32, "b": 92, "at": "cantidad"}]}
 ```
 `a`/`b` = largura das barras em %. Se não houver dado real, deixe claro que é ilustrativo (sem números na tela).
+- Barra única com valor (dado real): `{"label": "1316", "a": 47, "value": "−47%", "at": "47", "color": "#c8452f"}` — omita `b`. Use `"tag"` para o título do gráfico.
 
 ### quote — citação em serifa itálica
 ```json

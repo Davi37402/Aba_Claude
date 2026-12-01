@@ -34,7 +34,8 @@ Regras de planejamento:
 - Mapa quando um **lugar ou distância** é citado. Tela dividida para **contraste** entre dois lados.
 - `dip` (mergulho no preto) só na grande mudança de lado da história.
 - Alterne os movimentos de câmera; nunca dois planos seguidos com o mesmo movimento.
-- Pop-up de inscrição entre 40 s e 50 s, durante uma cartela ou lista (não sobre rosto ou texto importante).
+- Pop-up de inscrição entre 40 s e 50 s, durante uma cartela ou lista (não sobre rosto ou texto importante). Em vídeos longos, repita no final ("acompáñanos…").
+- Números e porcentagens citados viram cartela com contador (`count`); quedas/comparações com dado real viram barras com valor.
 - Taglines no **mesmo idioma da narração**.
 
 ### 4. Imagens
@@ -42,7 +43,8 @@ Regras de planejamento:
 2. `python3 scripts/fetch_images.py consultas.json projetos/meu-video/candidatas --n 3`
 3. **Olhe as candidatas** (abra as imagens) e escolha a melhor de cada cena; copie para `img/` com o nome usado no cenas.json. Descarte imagens com texto moderno, marca d'água, baixa resolução ou anacronismo grosseiro.
 4. O `creditos.json` traz autor e licença — inclua na descrição do vídeo.
-- Se a API devolver erro 429 (limite de requisições), o script espera sozinho; se persistir, rode de novo mais tarde (ele não baixa de novo o que já tem créditos).
+- Se a API devolver erro 429 (limite de requisições), o script espera sozinho; se persistir, troque a fonte com `--fonte commons` ou rode de novo mais tarde (ele pula o que já baixou).
+- Vídeo longo: use poucas imagens fortes reaproveitadas com enquadramentos diferentes (a referência faz isso) e complete com cartelas, listas, mapas e animações de fogo/fumaça.
 
 ### 5. Mapas (se houver cena `map`)
 ```bash
