@@ -26,6 +26,7 @@ As legendas karaokê e a sincronia das cenas vêm daqui. Confira se nomes própr
 
 ### 3. Planejar as cenas → `cenas.json`
 Escreva `projetos/meu-video/cenas.json` seguindo `references/cenas.md` (formato e exemplos) e `templates/cenas.exemplo.json` (2 min completos).
+Para vídeos longos (10–20 min, 150+ cenas) gere o JSON com um script como `templates/gerar_cenas.exemplo.py` (vídeo de 19 min, 182 cenas): funções curtas `I()`, `T()`, `L()`, `MAP()`, `SPLIT()`, `FIRE()`, alternância automática de câmera, tilt para páginas verticais e troca automática por imagens substitutas quando um download falha. Depois do build, confira planos > 11 s ou < 1,8 s e divida/junte.
 Regras de planejamento:
 - Um plano novo a cada **3–9 s** (média ~5 s); troque no início de frase, usando **palavras-gatilho** em `start`.
 - Misture: ~45% imagens com Ken Burns, ~35% cartelas/listas, ~20% animações (mapa, tela dividida, barras, fumaça).
@@ -78,6 +79,7 @@ node scripts/render.mjs projetos/meu-video/project.js projetos/meu-video/final.m
 ### 9. Conferir antes de entregar
 Extraia quadros do MP4 (`ffmpeg -ss T -i final.mp4 -frames:v 1 q.jpg`) nas trocas de cena e confira:
 legenda legível e sincronizada, nenhum texto sobreposto, imagem sem bordas pretas no zoom, áudio do começo ao fim.
+Em vídeos longos, extraia quadros **espalhados até o último minuto** (legendas e pop-up precisam aparecer também no fim).
 
 ## Estrutura
 - `engine/` — motor (player.html, engine.js, style.css, fontes Inter e Lora com licença OFL)
