@@ -310,7 +310,7 @@
       const lang = P.lang || 'es';
       const txt = { es: ['SUSCRIBIRSE', 'SUSCRITO ✓'], pt: ['INSCREVER-SE', 'INSCRITO ✓'], en: ['SUBSCRIBE', 'SUBSCRIBED ✓'] }[lang];
       subEl = $('div', null, stage); subEl.id = 'subscribe';
-      subEl.innerHTML = `<div class="av">${(o.initials || o.name.slice(0, 1)).toUpperCase()}</div><div class="nm"><b>${o.name}</b><i>${o.handle || ''}</i></div><div class="btn">${txt[0]}</div><svg class="bell" viewBox="0 0 24 24"><path fill="#fff" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>`;
+      subEl.innerHTML = `<div class="av">${o.logo ? `<img src="${base + o.logo}">` : (o.initials || o.name.slice(0, 1)).toUpperCase()}</div><div class="nm"><b>${o.name}</b>${o.handle ? `<i>${o.handle}</i>` : ''}</div><div class="btn">${txt[0]}</div><svg class="bell" viewBox="0 0 24 24"><path fill="#fff" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>`;
       cursorEl = $('div', null, stage); cursorEl.id = 'cursor';
       cursorEl.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 2l16 10-7 1.5L16 21l-3 1.2-3-7.5L4 19z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>';
       subEl._o = o; subEl._txt = txt;

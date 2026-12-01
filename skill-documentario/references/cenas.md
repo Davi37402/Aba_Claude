@@ -13,7 +13,7 @@ O `cenas.json` descreve o vídeo inteiro. `scripts/build_project.py` transforma 
   "captionWords": 5,            // máx. de palavras por bloco de legenda
   "lead": 0.12,                 // a cena começa X s antes da palavra-gatilho
   "fadeIn": 0.6, "fadeOut": 1.2,
-  "overlays": [ { "type": "subscribe", "start": 43.2, "end": 48.6, "name": "Nome do canal", "handle": "@canal", "initials": "NC" } ],
+  "overlays": [ { "type": "subscribe", "start": 43.2, "end": 48.6, "name": "Nome do canal", "logo": "img/logo.png", "handle": "@canal" } ],  // logo redonda; sem logo usa "initials"
   "scenes": [ ... ]
 }
 ```

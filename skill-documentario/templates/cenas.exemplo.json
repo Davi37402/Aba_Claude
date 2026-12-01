@@ -9,9 +9,8 @@
    "type": "subscribe",
    "start": 43.2,
    "end": 48.6,
-   "name": "Tu canal",
-   "handle": "@tucanal",
-   "initials": "TC"
+   "name": "El Mapa de los Reinos",
+   "logo": "img/logo.png"
   }
  ],
  "scenes": [
