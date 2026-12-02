@@ -142,6 +142,12 @@ async function searchPhase(browser, candidates) {
           c.langs[lang] = (c.langs[lang] || 0) + 1;
           if (!c.seenVideos.find((s) => s.href === v.href)) { c.seenVideos.push({ title: v.title, href: v.href, views, age }); added++; }
         }
+        if (!vids.length) {
+          // Busca vazia: geralmente bloqueio anti-bot ("sorry") ou falha de carregamento. Não marca como feita.
+          console.log(`[busca] ${lang} "${q}" sem resultados (${/sorry/.test(page.url()) ? 'bloqueado' : 'vazio'}) — tentando depois`);
+          await page.waitForTimeout(20000);
+          continue;
+        }
         candidates._done[key] = true;
         save(CAND_FILE, candidates);
         console.log(`[busca] ${lang} "${q}" ${sp.slice(0, 6)} → ${vids.length} vídeos, ${added} novos | canais: ${Object.keys(candidates.channels).length}`);
