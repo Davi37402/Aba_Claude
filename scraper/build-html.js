@@ -206,7 +206,7 @@ function card(ch) {
       (DATA.page.nicheStat && ch.nicheRatio != null ? '<div class="best">'+Math.round(ch.nicheRatio*100)+'% dos '+esc(DATA.page.nicheStat)+'</div>' : '') +
       '<div class="best">Melhor vídeo: <a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.title)+'</a></div>' +
       '<div class="vids">' + ch.videos.map(v => '<a href="'+esc(v.url)+'" target="_blank" rel="noopener" title="'+esc(v.title+' · '+fmt(v.views)+' views · '+v.ago)+'"><img loading="lazy" src="'+esc(v.thumb)+'" alt=""></a>').join('') + '</div>' +
-      '<div class="foot"><span>1º vídeo: '+(ch.firstVideoApprox ? '~' : ch.firstVideoSource === 'joined' ? 'após ' : '')+dt(ch.firstVideoDate)+(ch.shortsCount ? ' · '+ch.shortsCount+' shorts' : '')+'</span>' +
+      '<div class="foot"><span>1º vídeo: '+(ch.firstVideoApprox ? '~' : ch.firstVideoSource === 'joined' ? 'após ' : '')+dt(ch.firstVideoDate)+(ch.shortsCount ? ' · '+ch.shortsCount+' shorts' : '')+(ch.joined ? '<br>Canal criado: '+esc(ch.joined) : '')+'</span>' +
       '<a class="btn" href="'+esc(ch.url)+'/videos" target="_blank" rel="noopener">Abrir canal</a></div>' +
     '</div></article>';
 }

@@ -11,7 +11,7 @@ const STRONG = [
 const SERIES_CTX = /(season|temporada|saison|staffel|episod|épisode|folge|capítulo|capitulo|\b\d{1,2}x\d{1,2}\b|\bs\d{1,2}\s?e\d{1,2}\b|series|série|serie|recap|resumo|resumen|résumé|reaction|react|reacción|réaction|reaktion|rewatch|dublado|latino|\bvf\b|deutsch|dean|sam\b|lucifer|chuck|azazel|leviathan|angels?\b|anjo|ángel|ange)/i;
 
 // Falsos positivos comuns: novelas indianas "Supernatural Drama", Winchester Mystery House, rifles Winchester etc.
-const EXCLUDE = /(hindi|bangla|bengali|urdu|tamil|telugu|naagin|serial|drama\b|mystery house|winchester house|sarah winchester|rifle|lever action|\b18[67]\d\b|model \d{2}|ammo|shotgun|kdrama|manhwa|anime)/i;
+const EXCLUDE = /(hindi|bangla|bengali|urdu|tamil|telugu|malayalam|kannada|marathi|punjabi|explanation in|naagin|serial|drama\b|mystery house|winchester house|sarah winchester|rifle|lever action|\b18[67]\d\b|model \d{2}|ammo|shotgun|kdrama|manhwa|anime)/i;
 
 function isSpnTitle(t) {
   t = (t || '').toLowerCase();
