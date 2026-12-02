@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const cfg = require('./config');
 const { detectLang } = require('./lang');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const DATA_DIR = cfg.niche === 'horror' ? path.join(__dirname, '..', 'data') : path.join(__dirname, '..', 'data', cfg.niche);
 const args = process.argv.slice(2);
 const argVal = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 // --tag xx usa arquivos de dados separados (permite rodar idiomas em paralelo)

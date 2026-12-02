@@ -1,12 +1,12 @@
 // Gera index.html com os canais validados em cards.
-// Uso: node scraper/build-html.js
+// Uso: node scraper/build-html.js   (NICHE=supernatural para o nicho Supernatural)
 const fs = require('fs');
 const path = require('path');
 const cfg = require('./config');
-const { horrorScore } = require('./niche');
+const { nicheScore } = require('./niche');
 
 const ROOT = path.join(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = cfg.niche === 'horror' ? path.join(ROOT, 'data') : path.join(ROOT, 'data', cfg.niche);
 const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'channels.json'), 'utf8'));
 // Se existirem os arquivos de análise (checked-*.json), junta todos os aprovados (inclui duplicados p/ dedupe abaixo)
 const checkedFiles = fs.existsSync(DATA_DIR) ? fs.readdirSync(DATA_DIR).filter((f) => /^checked.*\.json$/.test(f)) : [];
@@ -44,9 +44,9 @@ const horror = data.channels.filter((c) => {
   if (!LANG_LABEL[c.language]) { console.log(`  fora dos idiomas: ${c.name}`); return false; }
   // Upload em massa (dezenas de vídeos longos "publicados" em ~1 dia) não é crescimento orgânico
   if (c.firstVideoAgeDays < 2 && c.longCount > 30) { console.log(`  upload em massa: ${c.name} (${c.longCount} vídeos em ${c.firstVideoAgeDays}d)`); return false; }
-  const h = horrorScore(c);
-  if (!h.isHorror) console.log(`  fora do nicho: ${c.name} (títulos de terror: ${Math.round(h.titleRatio * 100)}%)`);
-  return h.isHorror;
+  const h = nicheScore(cfg.niche, c);
+  if (!h.isNiche) console.log(`  fora do nicho: ${c.name} (títulos do nicho: ${Math.round(h.titleRatio * 100)}%)`);
+  return h.isNiche;
 });
 // Consistência de datas: 1º vídeo nunca mais novo que o vídeo mais antigo listado
 for (const c of horror) {
@@ -70,7 +70,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niche Finder Terror</title>
+<title>${cfg.title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Creepster&display=swap" rel="stylesheet">
 <style>
@@ -134,7 +134,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 <body>
 <div class="wrap">
 <header>
-  <h1>Niche Finder · Terror</h1>
+  <h1>${cfg.title}</h1>
   <p id="sub"></p>
   <div class="criteria" id="criteria"></div>
 </header>
@@ -158,7 +158,7 @@ const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','')+'M' : n >= 1e3 ?
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt = s => s ? new Date(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}) : '—';
 let lang = 'all', sort = 'viewsPerDay', q = '';
-try { const s = JSON.parse(localStorage.getItem('nf-state')||'{}'); lang = s.lang||lang; sort = s.sort||sort; } catch {}
+try { const s = JSON.parse(localStorage.getItem('nf-state-${cfg.niche}')||'{}'); lang = s.lang||lang; sort = s.sort||sort; } catch {}
 
 document.getElementById('sub').textContent = DATA.channels.length + ' canais validados · gerado em ' + new Date(DATA.generatedAt).toLocaleString('pt-BR');
 const c = DATA.criteria;
@@ -205,7 +205,7 @@ function card(ch) {
     '</div></article>';
 }
 function render() {
-  try { localStorage.setItem('nf-state', JSON.stringify({lang, sort})); } catch {}
+  try { localStorage.setItem('nf-state-${cfg.niche}', JSON.stringify({lang, sort})); } catch {}
   langBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   let list = DATA.channels.filter(ch => (lang === 'all' || ch.language === lang) && (!q || (ch.name+' '+ch.handle).toLowerCase().includes(q)));
   list.sort((a,b) => sort === 'firstVideoAgeDays' ? a[sort]-b[sort] : b[sort]-a[sort]);
@@ -217,5 +217,5 @@ render();
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(ROOT, 'index.html'), html);
-console.log(`index.html gerado com ${channels.length} canais`);
+fs.writeFileSync(path.join(ROOT, cfg.outPage), html);
+console.log(`${cfg.outPage} gerado com ${channels.length} canais`);

@@ -33,3 +33,31 @@ function horrorScore(ch) {
   return { titleRatio: +titleRatio.toFixed(2), descHit, isHorror: titleRatio >= 0.5 || (descHit && titleRatio >= 0.25) };
 }
 module.exports = { horrorScore };
+
+// ---------- Supernatural (a série da CW / Warner) ----------
+// Termos que identificam a SÉRIE (não "sobrenatural" genérico de terror)
+const SPN = ['supernatural', 'spn', 'winchester', 'castiel', 'crowley', 'bobby singer', 'impala', 'jensen ackles', 'jared padalecki',
+  'misha collins', 'mark sheppard', 'jim beaver', 'nie z tego świata', 'nie z tego swiata', 'destiel', 'kripke', 'lucifer',
+  'rowena', 'chuck shurley', 'jack kline', 'mary winchester', 'john winchester', 'men of letters', 'hombres de letras',
+  'family business', 'baby impala', 'carry on wayward', 'wayward', 'ellen harvelle', 'jo harvelle', 'ruby', 'azazel', 'gabriel', 'balthazar'];
+const SPN_STRONG = ['supernatural', 'spn', 'winchester', 'castiel', 'nie z tego świata', 'nie z tego swiata', 'jensen ackles', 'jared padalecki', 'destiel'];
+// "Sobrenatural" é o nome da série em PT/ES, mas também é palavra comum de terror: só conta junto com nomes da série
+const SAM_DEAN = /\b(sam|dean)\b/i;
+
+function supernaturalScore(ch) {
+  const titles = [...(ch.originalTitles || []), ...((ch.videos || []).map((v) => v.title))];
+  const uniq = [...new Set(titles.filter(Boolean))];
+  const has = (t, list) => { t = (t || '').toLowerCase(); return list.some((k) => t.includes(k)); };
+  const hit = (t) => has(t, SPN) || (/sobrenatural/i.test(t) && SAM_DEAN.test(t)) || (SAM_DEAN.test(t) && /\b(sam|dean)\b.*\b(sam|dean)\b/i.test(t));
+  const titleRatio = uniq.length ? uniq.filter(hit).length / uniq.length : 0;
+  const strongTitles = uniq.filter((t) => has(t, SPN_STRONG) || /sobrenatural/i.test(t)).length;
+  const descHit = has(ch.description, SPN_STRONG) || has(ch.name, SPN_STRONG) || has(ch.name, ['sobrenatural', 'wayward', 'impala']);
+  const isNiche = (titleRatio >= 0.6 && (strongTitles >= 1 || descHit)) || (descHit && titleRatio >= 0.4);
+  return { titleRatio: +titleRatio.toFixed(2), descHit, isNiche };
+}
+
+module.exports.supernaturalScore = supernaturalScore;
+module.exports.nicheScore = (niche, ch) => {
+  if (niche === 'supernatural') return supernaturalScore(ch);
+  const h = horrorScore(ch); return { ...h, isNiche: h.isHorror };
+};

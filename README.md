@@ -16,6 +16,18 @@ node scraper/build-html.js         # só regenera a página
 
 A execução pode ser retomada: o progresso fica em `data/candidates-*.json` e `data/checked-*.json`. Para recomeçar do zero, apague esses arquivos.
 
+## Nicho Supernatural (a série)
+
+Mesma lógica, mas para canais que falam **especificamente da série Supernatural**, em Português, Espanhol, Francês, Polonês, Italiano, Alemão e Inglês. Resultado em `supernatural.html` (dados em `data/supernatural/`).
+
+```bash
+./scraper/run-supernatural.sh                          # busca + análise + página
+NICHE=supernatural node scraper/build-html.js          # só regenera a página
+```
+
+- Configuração: `scraper/config-supernatural.js` (termos de busca por idioma; o nicho é escolhido pela variável `NICHE`).
+- Filtro de nicho (`supernaturalScore` em `scraper/niche.js`): ≥ 60% dos títulos precisam citar a série (Supernatural, Winchester, Castiel, Sam/Dean, "Nie z tego świata"...). "Sobrenatural" sozinho não conta, porque também é palavra comum de terror.
+
 ## Como funciona
 
 1. **Busca** (`finder.js`): pesquisa termos de terror de cada idioma com os filtros do YouTube "este mês + vídeo + longo (>20 min / 4–20 min), ordenado por views" e "esta semana". Só entram vídeos com ≥ 1.000 views publicados há ≤ 4 semanas.
