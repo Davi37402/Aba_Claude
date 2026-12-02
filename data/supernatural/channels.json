@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T21:14:02.343Z",
+  "generatedAt": "2026-12-02T21:16:48.719Z",
   "criteria": {
     "maxFirstVideoAgeDays": 21,
     "minTotalViews": 10000,
@@ -932,6 +932,156 @@
       ]
     },
     {
+      "href": "/@Resumito-m2e",
+      "url": "https://www.youtube.com/@Resumito-m2e",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "Toda la Historia de Dr  House Explicada en Solo 20 Minutos",
+        "Toda la Historia de La Casa de Papel Explicada en Solo 20 Minutos",
+        "Toda la Historia de El Mentalista Explicada en Solo 20 Minutos",
+        "Toda la Historia de Sobrenatural Explicada en Solo 20 Minutos",
+        "Toda la Historia de The Walking Dead Explicada en Solo 21 Minutos",
+        "Toda la Historia de YELLOWJACKETS Hasta Ahora Explicada en 17 Minutos",
+        "Toda la Historia de Manifest Explicada en Solo 21 Minutos",
+        "Toda la Historia de FROM Hasta Ahora Explicada en 20 Minutos"
+      ],
+      "name": "ResumenFlix",
+      "handle": "@Resumito-m2e",
+      "avatar": "https://yt3.googleusercontent.com/wyPrqMlyDraA10JIl7ACuAFnfenVTp3-5p-daVZ_isXzYEzxsPV7icu2ZDp5t_p6VfGN9cI1Yg=s72-c-k-c0x00ffffff-no-rj",
+      "subs": 0,
+      "totalVideosHdr": 0,
+      "joined": "Nov 25, 2026",
+      "country": "Brazil",
+      "description": "Toda la historia de tus series, explicada. 🎬\nEn ResumenFlix te contamos de principio a fin las series más comentadas: personajes, misterios, teorías y finales, en un solo video y sin rodeos.\n¿Te perdiste una temporada o quieres recordar todo antes de la próxima? Este es tu lugar.\n¡Suscríbete y activa la campanita! 🔔",
+      "language": "es",
+      "firstVideoDate": "2026-11-26T00:31:23.000Z",
+      "firstVideoApprox": false,
+      "firstVideoAgeDays": 6.9,
+      "longCount": 8,
+      "shortsCount": 8,
+      "longViews": 48010,
+      "totalViews": 42941,
+      "avgViews": 6001,
+      "viewsPerDay": 6995,
+      "bestVideo": {
+        "id": "ltyfNjOYojw",
+        "title": "Toda la Historia de Manifest Explicada en Solo 21 Minutos",
+        "url": "https://www.youtube.com/watch?v=ltyfNjOYojw",
+        "durationSec": 1274,
+        "duration": "21:14",
+        "views": 21000,
+        "ageDays": 6,
+        "ago": "6d ago",
+        "thumb": "https://i.ytimg.com/vi/ltyfNjOYojw/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "RYk5Mw050iM",
+          "title": "Toda la Historia de Dr  House Explicada en Solo 20 Minutos",
+          "url": "https://www.youtube.com/watch?v=RYk5Mw050iM",
+          "durationSec": 1240,
+          "duration": "20:40",
+          "views": 3,
+          "ageDays": 0,
+          "ago": "3h ago",
+          "thumb": "https://i.ytimg.com/vi/RYk5Mw050iM/mqdefault.jpg"
+        },
+        {
+          "id": "TuH0BHoT3hE",
+          "title": "Toda la Historia de La Casa de Papel Explicada en Solo 20 Minutos",
+          "url": "https://www.youtube.com/watch?v=TuH0BHoT3hE",
+          "durationSec": 1215,
+          "duration": "20:15",
+          "views": 307,
+          "ageDays": 1,
+          "ago": "1d ago",
+          "thumb": "https://i.ytimg.com/vi/TuH0BHoT3hE/mqdefault.jpg"
+        },
+        {
+          "id": "7kcQAmyZKGQ",
+          "title": "Toda la Historia de El Mentalista Explicada en Solo 20 Minutos",
+          "url": "https://www.youtube.com/watch?v=7kcQAmyZKGQ",
+          "durationSec": 1209,
+          "duration": "20:09",
+          "views": 12000,
+          "ageDays": 2,
+          "ago": "2d ago",
+          "thumb": "https://i.ytimg.com/vi/7kcQAmyZKGQ/mqdefault.jpg"
+        },
+        {
+          "id": "gesJsCmxuT4",
+          "title": "Toda la Historia de Sobrenatural Explicada en Solo 20 Minutos",
+          "url": "https://www.youtube.com/watch?v=gesJsCmxuT4",
+          "durationSec": 1219,
+          "duration": "20:19",
+          "views": 3200,
+          "ageDays": 3,
+          "ago": "3d ago",
+          "thumb": "https://i.ytimg.com/vi/gesJsCmxuT4/mqdefault.jpg"
+        },
+        {
+          "id": "_AoUTFESpl0",
+          "title": "Toda la Historia de The Walking Dead Explicada en Solo 21 Minutos",
+          "url": "https://www.youtube.com/watch?v=_AoUTFESpl0",
+          "durationSec": 1282,
+          "duration": "21:22",
+          "views": 1200,
+          "ageDays": 4,
+          "ago": "4d ago",
+          "thumb": "https://i.ytimg.com/vi/_AoUTFESpl0/mqdefault.jpg"
+        },
+        {
+          "id": "QgQLHoik1mY",
+          "title": "Toda la Historia de YELLOWJACKETS Hasta Ahora Explicada en 17 Minutos",
+          "url": "https://www.youtube.com/watch?v=QgQLHoik1mY",
+          "durationSec": 1054,
+          "duration": "17:34",
+          "views": 8800,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/QgQLHoik1mY/mqdefault.jpg"
+        },
+        {
+          "id": "ltyfNjOYojw",
+          "title": "Toda la Historia de Manifest Explicada en Solo 21 Minutos",
+          "url": "https://www.youtube.com/watch?v=ltyfNjOYojw",
+          "durationSec": 1274,
+          "duration": "21:14",
+          "views": 21000,
+          "ageDays": 6,
+          "ago": "6d ago",
+          "thumb": "https://i.ytimg.com/vi/ltyfNjOYojw/mqdefault.jpg"
+        },
+        {
+          "id": "7SATOa1g8fY",
+          "title": "Toda la Historia de FROM Hasta Ahora Explicada en 20 Minutos",
+          "url": "https://www.youtube.com/watch?v=7SATOa1g8fY",
+          "durationSec": 1225,
+          "duration": "20:25",
+          "views": 1500,
+          "ageDays": 6,
+          "ago": "6d ago",
+          "thumb": "https://i.ytimg.com/vi/7SATOa1g8fY/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T21:14:18.982Z",
+      "foundVia": [
+        {
+          "title": "Toda la Historia de Sobrenatural Explicada en Solo 20 Minutos",
+          "href": "/watch?v=gesJsCmxuT4&pp=ygUTc29icmVuYXR1cmFsIHPDqXJpZQ%3D%3D",
+          "views": 3200,
+          "age": 3
+        },
+        {
+          "title": "Toda la Historia de Sobrenatural Explicada en Solo 20 Minutos",
+          "href": "/watch?v=gesJsCmxuT4&pp=ygUUc29icmVuYXR1cmFsIGNhc3RpZWzSBwkJcggBhyohjO8%3D",
+          "views": 3200,
+          "age": 3
+        }
+      ]
+    },
+    {
       "href": "/@FameScope247",
       "url": "https://www.youtube.com/@FameScope247",
       "status": "ok",
@@ -955,22 +1105,22 @@
       ],
       "name": "FameScope",
       "handle": "@FameScope247",
-      "avatar": "https://yt3.googleusercontent.com/G-CdzA6HIcArNghGa85qd1e66Gq06y5uApdiqkX1hNSiakBntQAiC8F1chS2WdXan87ObLn0SA=s160-c-k-c0x00ffffff-no-rj",
-      "subs": 317,
-      "totalVideosHdr": 1900,
+      "avatar": "https://yt3.googleusercontent.com/G-CdzA6HIcArNghGa85qd1e66Gq06y5uApdiqkX1hNSiakBntQAiC8F1chS2WdXan87ObLn0SA=s72-c-k-c0x00ffffff-no-rj",
+      "subs": 0,
+      "totalVideosHdr": 0,
       "joined": "Oct 6, 2026",
       "country": "United States",
       "description": "Welcome to **FameScope** — your destination for the latest celebrity news, Hollywood headlines, and entertainment updates.\n\nAt FameScope, we bring you the stories shaping the entertainment world, from breaking celebrity news and major Hollywood developments to trending pop culture moments, movies, television, music, and the lives of your favorite stars.\n\nOur goal is to deliver clear, engaging, and",
       "language": "en",
-      "firstVideoDate": "2026-11-26T21:13:58.660Z",
+      "firstVideoDate": "2026-11-26T21:16:45.800Z",
       "firstVideoApprox": true,
       "firstVideoAgeDays": 6,
       "longCount": 22,
       "shortsCount": 0,
-      "longViews": 19773,
+      "longViews": 19796,
       "totalViews": 807088,
-      "avgViews": 899,
-      "viewsPerDay": 3296,
+      "avgViews": 900,
+      "viewsPerDay": 3299,
       "bestVideo": {
         "id": "lge2eGVDm4I",
         "title": "Jason Kelce Celebrates as Eagles Make NFL History With Stunning Thanksgiving Comeback",
@@ -991,7 +1141,7 @@
           "duration": "4:00",
           "views": 1,
           "ageDays": 0,
-          "ago": "54 min ago",
+          "ago": "57 min ago",
           "thumb": "https://i.ytimg.com/vi/jj-kc5tPlcA/mqdefault.jpg"
         },
         {
@@ -1011,9 +1161,9 @@
           "url": "https://www.youtube.com/watch?v=BPsezmad1os",
           "durationSec": 246,
           "duration": "4:06",
-          "views": 197,
+          "views": 206,
           "ageDays": 0,
-          "ago": "1h ago",
+          "ago": "2h ago",
           "thumb": "https://i.ytimg.com/vi/BPsezmad1os/mqdefault.jpg"
         },
         {
@@ -1066,7 +1216,7 @@
           "url": "https://www.youtube.com/watch?v=71nRv8qyRF8",
           "durationSec": 272,
           "duration": "4:32",
-          "views": 248,
+          "views": 262,
           "ageDays": 2,
           "ago": "2d ago",
           "thumb": "https://i.ytimg.com/vi/71nRv8qyRF8/mqdefault.jpg"
@@ -1116,11 +1266,11 @@
           "thumb": "https://i.ytimg.com/vi/aCqMon9CP0k/mqdefault.jpg"
         }
       ],
-      "checkedAt": "2026-12-02T21:14:02.068Z",
+      "checkedAt": "2026-12-02T21:16:48.349Z",
       "foundVia": [
         {
           "title": "Jared Padalecki & Jensen Ackles: What They're Doing After Supernatural",
-          "href": "/watch?v=nnVqYxjOGfE&pp=ygUVc3VwZXJuYXR1cmFsIGRlYW4gc2Ft",
+          "href": "/watch?v=nnVqYxjOGfE&pp=ygUcc29icmVuYXR1cmFsIGRlYW4gd2luY2hlc3Rlcg%3D%3D",
           "views": 566,
           "age": 0
         }
