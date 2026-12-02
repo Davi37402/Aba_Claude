@@ -38,7 +38,8 @@ function parseCount(t) {
 // "3 weeks ago", "2w ago", "Streamed 5 days ago", "1mo ago"
 function parseAgoDays(t) {
   if (!t) return null;
-  const m = t.match(/(\d+)\s*(second|sec|s|minute|min|m|hour|h|day|d|week|w|month|mo|year|y)[a-z]*\s+ago/i);
+  // a ordem importa: "mo" (mês) precisa vir antes de "m"/"min" (minuto)
+  const m = t.match(/(\d+)\s*(years?|yrs?|y|months?|mo|weeks?|wks?|w|days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\s+ago/i);
   if (!m) return null;
   const n = +m[1]; const u = m[2].toLowerCase();
   if (u === 'mo' || u.startsWith('month')) return n * 30;

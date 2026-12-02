@@ -29,6 +29,8 @@ function nicheScore(ch) {
   const titleRatio = uniq.length ? uniq.filter(isSpnTitle).length / uniq.length : 0;
   const nameDesc = `${ch.name || ''} ${ch.handle || ''} ${ch.description || ''}`;
   const descHit = isSpnTitle(nameDesc) || /supernatural|spn/i.test(`${ch.name || ''} ${ch.handle || ''}`);
-  return { titleRatio: +titleRatio.toFixed(2), descHit, ok: titleRatio >= 0.5 || (descHit && titleRatio >= 0.3) };
+  const ok = titleRatio >= 0.5 || (descHit && titleRatio >= 0.3);
+  // "misto": parte relevante do canal é sobre a série, mas não a maioria
+  return { titleRatio: +titleRatio.toFixed(2), descHit, ok, mixed: !ok && titleRatio >= 0.25 };
 }
 module.exports = { nicheScore, isSpnTitle };

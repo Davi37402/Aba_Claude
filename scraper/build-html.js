@@ -46,11 +46,13 @@ const horror = data.channels.filter((c) => {
   c.language = detectLang(titles + ' ' + (c.description || ''), [c.language]);
   if (!LANG_LABEL[c.language]) { console.log(`  fora dos idiomas: ${c.name}`); return false; }
   // Upload em massa (dezenas de vídeos longos "publicados" em ~1 dia) não é crescimento orgânico
+  if (cfg.rejectIfShortsExceedLongs && c.shortsCount > c.longCount) { console.log(`  canal de shorts: ${c.name}`); return false; }
   if (c.firstVideoAgeDays < 2 && c.longCount > 30) { console.log(`  upload em massa: ${c.name} (${c.longCount} vídeos em ${c.firstVideoAgeDays}d)`); return false; }
   const h = nicheFn(c);
   c.nicheRatio = h.titleRatio;
-  if (!h.ok) console.log(`  fora do nicho: ${c.name} (títulos do nicho: ${Math.round(h.titleRatio * 100)}%)`);
-  return h.ok;
+  c.mixed = !!h.mixed;
+  if (!h.ok && !h.mixed) console.log(`  fora do nicho: ${c.name} (títulos do nicho: ${Math.round(h.titleRatio * 100)}%)`);
+  return h.ok || h.mixed;
 });
 // Consistência de datas: 1º vídeo nunca mais novo que o vídeo mais antigo listado
 for (const c of horror) {
@@ -61,7 +63,7 @@ const channels = horror.map((c) => ({
   name: c.name, handle: c.handle, url: c.url, avatar: c.avatar, subs: c.subs, language: c.language,
   country: c.country, joined: c.joined, firstVideoDate: c.firstVideoDate, firstVideoAgeDays: c.firstVideoAgeDays,
   longCount: c.longCount, shortsCount: c.shortsCount, longViews: c.longViews, avgViews: c.avgViews,
-  viewsPerDay: c.viewsPerDay, description: c.description, firstVideoApprox: !!c.firstVideoApprox, firstVideoSource: c.firstVideoSource || '', nicheRatio: c.nicheRatio,
+  viewsPerDay: c.viewsPerDay, description: c.description, firstVideoApprox: !!c.firstVideoApprox, firstVideoSource: c.firstVideoSource || '', nicheRatio: c.nicheRatio, mixed: !!c.mixed,
   bestVideo: c.bestVideo && { title: c.bestVideo.title, url: c.bestVideo.url, views: c.bestVideo.views, thumb: c.bestVideo.thumb, duration: c.bestVideo.duration },
   videos: (c.videos || []).slice(0, 4).map((v) => ({ title: v.title, url: v.url, views: v.views, thumb: v.thumb, ago: v.ago, duration: v.duration }))
 }));
@@ -152,6 +154,7 @@ header p{margin:4px 0 0;color:var(--muted)}
     <option value="firstVideoAgeDays">Mais novos</option>
   </select>
   <input id="q" type="search" placeholder="Buscar canal…">
+  <label id="mixedBox" style="display:none;font-size:14px;color:var(--muted);gap:6px;align-items:center"><input type="checkbox" id="mixed"> Incluir canais mistos</label>
   <span class="count" id="count"></span>
 </div>
 <div class="grid" id="grid"></div>
@@ -161,10 +164,12 @@ const DATA = ${json};
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','')+'M' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.0','')+'K' : String(n||0);
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt = s => s ? new Date(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}) : '—';
-let lang = 'all', sort = 'viewsPerDay', q = '';
+let lang = 'all', sort = 'viewsPerDay', q = '', showMixed = false;
+const nMixed = DATA.channels.filter(ch => ch.mixed).length;
+if (nMixed) { const mb = document.getElementById('mixedBox'); mb.style.display = 'flex'; mb.lastChild.textContent = ' Incluir canais mistos (' + nMixed + ')'; document.getElementById('mixed').onchange = e => { showMixed = e.target.checked; render(); }; }
 try { const s = JSON.parse(localStorage.getItem('nf-state-'+(DATA.page.title||''))||'{}'); lang = s.lang||lang; sort = s.sort||sort; } catch {}
 
-document.getElementById('sub').textContent = DATA.channels.length + ' canais validados · gerado em ' + new Date(DATA.generatedAt).toLocaleString('pt-BR');
+document.getElementById('sub').textContent = (DATA.channels.length - nMixed) + ' canais validados' + (nMixed ? ' + ' + nMixed + ' mistos' : '') + ' · gerado em ' + new Date(DATA.generatedAt).toLocaleString('pt-BR');
 const c = DATA.criteria;
 document.getElementById('criteria').innerHTML = [
   '1º vídeo há ≤ ' + c.maxFirstVideoAgeDays + ' dias',
@@ -176,8 +181,8 @@ document.getElementById('criteria').innerHTML = [
 ].filter(Boolean).map(t => '<span>'+esc(t)+'</span>').join('');
 
 const langBox = document.getElementById('langs');
-const counts = DATA.channels.reduce((a,ch) => (a[ch.language]=(a[ch.language]||0)+1, a), {});
-[['all','Todos ('+DATA.channels.length+')'], ...Object.entries(DATA.langs).map(([k,v]) => [k, v+' ('+(counts[k]||0)+')'])].forEach(([k,label]) => {
+const counts = DATA.channels.filter(ch => !ch.mixed).reduce((a,ch) => (a[ch.language]=(a[ch.language]||0)+1, a), {});
+[['all','Todos ('+(DATA.channels.length - nMixed)+')'], ...Object.entries(DATA.langs).map(([k,v]) => [k, v+' ('+(counts[k]||0)+')'])].forEach(([k,label]) => {
   const b = document.createElement('button'); b.textContent = label; b.dataset.lang = k;
   b.onclick = () => { lang = k; render(); }; langBox.appendChild(b);
 });
@@ -189,7 +194,7 @@ function card(ch) {
   const b = ch.bestVideo || {};
   return '<article class="card">' +
     '<a class="thumb" href="'+esc(b.url)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(b.thumb)+'" alt="">' +
-      '<span class="badge">'+fmt(b.views)+' views</span>' + (b.duration ? '<span class="dur">'+esc(b.duration)+'</span>' : '') + '</a>' +
+      '<span class="badge">'+fmt(b.views)+' views</span>' + (ch.mixed ? '<span class="badge" style="top:auto;bottom:8px;background:#555">misto</span>' : '') + (b.duration ? '<span class="dur">'+esc(b.duration)+'</span>' : '') + '</a>' +
     '<div class="body">' +
       '<div class="ch"><img loading="lazy" src="'+esc(ch.avatar)+'" alt="" referrerpolicy="no-referrer">' +
         '<div><h2><a href="'+esc(ch.url)+'" target="_blank" rel="noopener">'+esc(ch.name)+'</a></h2>' +
@@ -213,7 +218,7 @@ function card(ch) {
 function render() {
   try { localStorage.setItem('nf-state-'+(DATA.page.title||''), JSON.stringify({lang, sort})); } catch {}
   langBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  let list = DATA.channels.filter(ch => (lang === 'all' || ch.language === lang) && (!q || (ch.name+' '+ch.handle).toLowerCase().includes(q)));
+  let list = DATA.channels.filter(ch => (showMixed || !ch.mixed) && (lang === 'all' || ch.language === lang) && (!q || (ch.name+' '+ch.handle).toLowerCase().includes(q)));
   list.sort((a,b) => sort === 'firstVideoAgeDays' ? a[sort]-b[sort] : b[sort]-a[sort]);
   document.getElementById('count').textContent = list.length + ' canais';
   document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nenhum canal para esse filtro.</div>';

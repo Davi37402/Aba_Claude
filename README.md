@@ -30,3 +30,18 @@ Os critérios ficam em `scraper/config.js`.
 
 - **Data aproximada (~)**: em canais com mais de 15 uploads, a data do 1º vídeo vem do texto do YouTube ("3 weeks ago" = 21 a 27 dias). A página do vídeo, que teria a data exata, foi bloqueada pelo anti-bot do YouTube no servidor onde a coleta rodou. Rodando no seu computador, a data exata tende a funcionar.
 - Os números são de uma foto no momento da coleta (veja "gerado em" no topo da página).
+
+## Perfil Supernatural (série de TV)
+
+O mesmo scraper tem um perfil para canais **sobre a série Supernatural** (Sam & Dean Winchester) com o **1º vídeo há ≤ 90 dias**. O resultado fica em **`supernatural.html`**.
+
+```bash
+NICHE=supernatural LANGS="pt es fr de en" ./scraper/run-all.sh   # ou:
+NICHE=supernatural node scraper/finder.js --langs pt --tag pt
+NICHE=supernatural node scraper/build-html.js                   # só regenera supernatural.html
+```
+
+- Critérios em `scraper/config-supernatural.js`: ≥ 20K views em vídeos longos ou 1 vídeo ≥ 10K, sem canais de Shorts.
+- Nicho (`scraper/niche-supernatural.js`): ≥ 50% dos títulos sobre a série (Winchester, Castiel, "Supernatural 2x05" etc.). Novelas indianas "Supernatural Drama" e Winchester Mystery House ficam de fora. Canais com 25–49% aparecem como **mistos**, ocultos por padrão.
+- Data do 1º vídeo: vem do RSS (exata) quando o canal tem < 15 uploads. Se não, usa a data de criação do canal quando ela é ≤ 90 dias (o 1º vídeo não pode ser anterior). Fora isso, usa o texto relativo do YouTube, e "3 months ago" é recusado por não dar para garantir os 90 dias.
+- Dados em `data/supernatural/`.
