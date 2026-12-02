@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:56:55.463Z",
+  "generatedAt": "2026-12-02T23:18:35.700Z",
   "criteria": {
     "maxFirstVideoAgeDays": 90,
     "minTotalViews": 20000,
@@ -2426,6 +2426,202 @@
       ]
     },
     {
+      "href": "/@Justanotherhorrornerd",
+      "url": "https://www.youtube.com/@Justanotherhorrornerd",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "i Bet These 13 Things Bug You too! (Friday The 13th)",
+        "Do These 13 Things Bug You Too? (Part 2)",
+        "Do These 13 Things Bug You Too? (Part 3)",
+        "Do These 13 Things Bug You Too? (The Final Chapter)",
+        "Do These 13 Things Bug You Too? (A New Beginning)",
+        "Do You Know the Real Candyman?",
+        "Do You Know Why He Came Back?",
+        "How Much Of Jeepers Creepers Was Copied?",
+        "Is This The Best Chucky Movie Ever Made?",
+        "Which Jason Could You Fight Off?",
+        "Does Michael Myers Have Rules?",
+        "Can Jason Voorhees Actually Survive Real Life?",
+        "Did Craven Ever Top Freddy?",
+        "When Jason Died, Did Friday The 13th Get Better?",
+        "Why Pinhead Was Scarier When We Knew Less"
+      ],
+      "name": "Another Horror Nerd",
+      "handle": "@Justanotherhorrornerd",
+      "avatar": "https://yt3.googleusercontent.com/UlhkaB19pK7Ake7rXUbysMOXSHglaPyucmX9rgGUG8B0HRD4SBw7JxniKZB88qIIlP060Q0AyA=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 6490,
+      "totalVideosHdr": 81,
+      "joined": "Mar 28, 2026",
+      "country": "United Kingdom",
+      "description": "Welcome to Another Horror Nerd, your home for horror movie reviews, theories, hidden details and deep dives..\nAre you obsessed with the lore behind the lens? Here, we don’t just watch horror movies; we dissect them. From uncovering the hidden secrets of Friday the 13th to exploring mind-bending theories\n\nWhat you’ll find here:\n\nInsane Horror Theories: Connecting the dots between your favourite fra",
+      "language": "en",
+      "firstVideoDate": "2026-11-04T23:05:58.911Z",
+      "firstVideoApprox": true,
+      "firstVideoSource": "relative",
+      "firstVideoAgeDays": 28,
+      "longCount": 81,
+      "shortsCount": 81,
+      "longViews": 1837435,
+      "totalViews": 1850750,
+      "avgViews": 22684,
+      "viewsPerDay": 65623,
+      "bestVideo": {
+        "id": "ETmoDUCKqhg",
+        "title": "Why Did Pinhead Become A Monster?",
+        "url": "https://www.youtube.com/watch?v=ETmoDUCKqhg",
+        "durationSec": 740,
+        "duration": "12:20",
+        "views": 345000,
+        "ageDays": 0,
+        "ago": "2mo ago",
+        "thumb": "https://i.ytimg.com/vi/ETmoDUCKqhg/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "PxoVzHIlPDI",
+          "title": "i Bet These 13 Things Bug You too! (Friday The 13th)",
+          "url": "https://www.youtube.com/watch?v=PxoVzHIlPDI",
+          "durationSec": 970,
+          "duration": "16:10",
+          "views": 3300,
+          "ageDays": 1,
+          "ago": "1d ago",
+          "thumb": "https://i.ytimg.com/vi/PxoVzHIlPDI/mqdefault.jpg"
+        },
+        {
+          "id": "9MM9gn8oshQ",
+          "title": "Do These 13 Things Bug You Too? (Part 2)",
+          "url": "https://www.youtube.com/watch?v=9MM9gn8oshQ",
+          "durationSec": 808,
+          "duration": "13:28",
+          "views": 4300,
+          "ageDays": 4,
+          "ago": "4d ago",
+          "thumb": "https://i.ytimg.com/vi/9MM9gn8oshQ/mqdefault.jpg"
+        },
+        {
+          "id": "1OYQi7Zq2bM",
+          "title": "Do These 13 Things Bug You Too? (Part 3)",
+          "url": "https://www.youtube.com/watch?v=1OYQi7Zq2bM",
+          "durationSec": 703,
+          "duration": "11:43",
+          "views": 7900,
+          "ageDays": 6,
+          "ago": "6d ago",
+          "thumb": "https://i.ytimg.com/vi/1OYQi7Zq2bM/mqdefault.jpg"
+        },
+        {
+          "id": "Qxwcc9hSvpo",
+          "title": "Do These 13 Things Bug You Too? (The Final Chapter)",
+          "url": "https://www.youtube.com/watch?v=Qxwcc9hSvpo",
+          "durationSec": 814,
+          "duration": "13:34",
+          "views": 14000,
+          "ageDays": 8,
+          "ago": "8d ago",
+          "thumb": "https://i.ytimg.com/vi/Qxwcc9hSvpo/mqdefault.jpg"
+        },
+        {
+          "id": "T-foMY94BVo",
+          "title": "Do These 13 Things Bug You Too? (A New Beginning)",
+          "url": "https://www.youtube.com/watch?v=T-foMY94BVo",
+          "durationSec": 687,
+          "duration": "11:27",
+          "views": 15000,
+          "ageDays": 10,
+          "ago": "10d ago",
+          "thumb": "https://i.ytimg.com/vi/T-foMY94BVo/mqdefault.jpg"
+        },
+        {
+          "id": "PNW3GS5jbAw",
+          "title": "Do You Know the Real Candyman?",
+          "url": "https://www.youtube.com/watch?v=PNW3GS5jbAw",
+          "durationSec": 679,
+          "duration": "11:19",
+          "views": 1700,
+          "ageDays": 12,
+          "ago": "12d ago",
+          "thumb": "https://i.ytimg.com/vi/PNW3GS5jbAw/mqdefault.jpg"
+        },
+        {
+          "id": "6XAcxZ92H5Y",
+          "title": "Do You Know Why He Came Back?",
+          "url": "https://www.youtube.com/watch?v=6XAcxZ92H5Y",
+          "durationSec": 551,
+          "duration": "9:11",
+          "views": 2900,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/6XAcxZ92H5Y/mqdefault.jpg"
+        },
+        {
+          "id": "NR0zdoEJmDY",
+          "title": "How Much Of Jeepers Creepers Was Copied?",
+          "url": "https://www.youtube.com/watch?v=NR0zdoEJmDY",
+          "durationSec": 618,
+          "duration": "10:18",
+          "views": 15000,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/NR0zdoEJmDY/mqdefault.jpg"
+        },
+        {
+          "id": "La5WcH92oAA",
+          "title": "Is This The Best Chucky Movie Ever Made?",
+          "url": "https://www.youtube.com/watch?v=La5WcH92oAA",
+          "durationSec": 622,
+          "duration": "10:22",
+          "views": 2200,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/La5WcH92oAA/mqdefault.jpg"
+        },
+        {
+          "id": "hzpk1prbWx4",
+          "title": "Which Jason Could You Fight Off?",
+          "url": "https://www.youtube.com/watch?v=hzpk1prbWx4",
+          "durationSec": 861,
+          "duration": "14:21",
+          "views": 4700,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/hzpk1prbWx4/mqdefault.jpg"
+        },
+        {
+          "id": "QqTCn3x5ykc",
+          "title": "Does Michael Myers Have Rules?",
+          "url": "https://www.youtube.com/watch?v=QqTCn3x5ykc",
+          "durationSec": 701,
+          "duration": "11:41",
+          "views": 13000,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/QqTCn3x5ykc/mqdefault.jpg"
+        },
+        {
+          "id": "10ruVy93sNc",
+          "title": "Can Jason Voorhees Actually Survive Real Life?",
+          "url": "https://www.youtube.com/watch?v=10ruVy93sNc",
+          "durationSec": 638,
+          "duration": "10:38",
+          "views": 3300,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/10ruVy93sNc/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T23:05:58.912Z",
+      "foundVia": [
+        {
+          "title": "When Did Michael Myers Become Supernatural?",
+          "href": "/watch?v=pHLofThBFUw&pp=ygUUc3VwZXJuYXR1cmFsIGFuYWx5c2XSBwkJcggBhyohjO8%3D",
+          "views": 55000,
+          "age": 0
+        }
+      ]
+    },
+    {
       "href": "/@TheHereticFiles",
       "url": "https://www.youtube.com/@TheHereticFiles",
       "status": "ok",
@@ -3418,6 +3614,202 @@
       ]
     },
     {
+      "href": "/@DarkHourStoriesCC",
+      "url": "https://www.youtube.com/@DarkHourStoriesCC",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "8 Terrifying Horror Stories | Dark Hour Tales Season 8 | The Complete Season",
+        "The Blinking | Dark Hour Tales | Season 8 Episode 8 | Post-Apocalyptic Horror Audio Story",
+        "The Painted Smile: After Hours | Dark Hour Tales | Season 8 Ep 7 | Psychological Horror Audio Story",
+        "The Thing in the Woods | Dark Hour Tales | Season 8 Episode 6 | Alien Horror Audio Story",
+        "3 Terrifying Horror Stories | Dark Hour Tales | Triple Terror Special | Horror Audio Stories",
+        "The Last Customer | Dark Hour Tales | Season 8 Episode 5 | Psychological Horror Audio Story",
+        "The Rosenheim Poltergeist | Dark Hour Truths | True Paranormal Mystery Audio Story",
+        "The Lechuza | Dark Hour Tales | Season 8 Episode 4 | Folklore Horror Audio Story",
+        "The Scarecrow Outside | Dark Hour Tales | Season 8 Episode 3 | Supernatural Horror Audio Story",
+        "The Shapeshifter | Dark Hour Tales | Season 8 Episode 2 | Psychological Horror Audio Story",
+        "The Voice in the Attic | Dark Hour Tales | Season 8 Episode 1 | Paranormal Horror Audio Story",
+        "Who Betrayed the Gunpowder Plot? | Dark Hour Truths | True Unsolved Audio Mystery",
+        "3 Halloween Horror Stories | Dark Hour Tales Halloween Special | Horror Audio Stories",
+        "8 Terrifying Horror Stories | Dark Hour Tales Season 7 | The Complete Season",
+        "The Wrong Floor | Dark Hour Tales | Season 7 Episode 8 | Psychological Horror Audio Story"
+      ],
+      "name": "Dark Hour Stories",
+      "handle": "@DarkHourStoriesCC",
+      "avatar": "https://yt3.googleusercontent.com/vkHtuvfDB99VLdvWEiLBwu7CLZZICf15eG1JqdglcHMAyDpNw9w6s7LUbxbdMjo4dcI77b2WNA=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 35900,
+      "totalVideosHdr": 86,
+      "joined": "Jan 25, 2026",
+      "country": "",
+      "description": "Welcome to Dark Hour Stories — original horror, thrillers, mysteries, dark fiction and true stories.\n\nDark Hour Tales brings you standalone horror stories exploring the paranormal, terrifying creatures, unexplained encounters, psychological horror and the things that wait in the dark. Every episode tells a new story, with new seasons released regularly.\n\nDark Hour Truths explores real documented e",
+      "language": "en",
+      "firstVideoDate": "2026-11-04T23:07:14.245Z",
+      "firstVideoApprox": true,
+      "firstVideoSource": "relative",
+      "firstVideoAgeDays": 28,
+      "longCount": 86,
+      "shortsCount": 86,
+      "longViews": 1004275,
+      "totalViews": 1012774,
+      "avgViews": 11678,
+      "viewsPerDay": 35867,
+      "bestVideo": {
+        "id": "rCRS3Pr3rR4",
+        "title": "The Thing Outside | Dark Hour Tales | Season 2 Episode 7 | Alien Horror Audio Story",
+        "url": "https://www.youtube.com/watch?v=rCRS3Pr3rR4",
+        "durationSec": 1359,
+        "duration": "22:39",
+        "views": 232000,
+        "ageDays": 0,
+        "ago": "3mo ago",
+        "thumb": "https://i.ytimg.com/vi/rCRS3Pr3rR4/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "cVaKwpH5mmg",
+          "title": "8 Terrifying Horror Stories | Dark Hour Tales Season 8 | The Complete Season",
+          "url": "https://www.youtube.com/watch?v=cVaKwpH5mmg",
+          "durationSec": 5064,
+          "duration": "1:24:24",
+          "views": 294,
+          "ageDays": 1,
+          "ago": "1d ago",
+          "thumb": "https://i.ytimg.com/vi/cVaKwpH5mmg/mqdefault.jpg"
+        },
+        {
+          "id": "9B26i3EQbyU",
+          "title": "The Blinking | Dark Hour Tales | Season 8 Episode 8 | Post-Apocalyptic Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=9B26i3EQbyU",
+          "durationSec": 812,
+          "duration": "13:32",
+          "views": 1900,
+          "ageDays": 3,
+          "ago": "3d ago",
+          "thumb": "https://i.ytimg.com/vi/9B26i3EQbyU/mqdefault.jpg"
+        },
+        {
+          "id": "OcjQF7JaWLs",
+          "title": "The Painted Smile: After Hours | Dark Hour Tales | Season 8 Ep 7 | Psychological Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=OcjQF7JaWLs",
+          "durationSec": 566,
+          "duration": "9:26",
+          "views": 98,
+          "ageDays": 8,
+          "ago": "8d ago",
+          "thumb": "https://i.ytimg.com/vi/OcjQF7JaWLs/mqdefault.jpg"
+        },
+        {
+          "id": "P0t4GxyptL8",
+          "title": "The Thing in the Woods | Dark Hour Tales | Season 8 Episode 6 | Alien Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=P0t4GxyptL8",
+          "durationSec": 613,
+          "duration": "10:13",
+          "views": 437,
+          "ageDays": 12,
+          "ago": "12d ago",
+          "thumb": "https://i.ytimg.com/vi/P0t4GxyptL8/mqdefault.jpg"
+        },
+        {
+          "id": "NPU0ZLi2PjA",
+          "title": "3 Terrifying Horror Stories | Dark Hour Tales | Triple Terror Special | Horror Audio Stories",
+          "url": "https://www.youtube.com/watch?v=NPU0ZLi2PjA",
+          "durationSec": 1330,
+          "duration": "22:10",
+          "views": 134,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/NPU0ZLi2PjA/mqdefault.jpg"
+        },
+        {
+          "id": "pUl_89tOUL0",
+          "title": "The Last Customer | Dark Hour Tales | Season 8 Episode 5 | Psychological Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=pUl_89tOUL0",
+          "durationSec": 586,
+          "duration": "9:46",
+          "views": 93,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/pUl_89tOUL0/mqdefault.jpg"
+        },
+        {
+          "id": "VdmbdmanE0M",
+          "title": "The Rosenheim Poltergeist | Dark Hour Truths | True Paranormal Mystery Audio Story",
+          "url": "https://www.youtube.com/watch?v=VdmbdmanE0M",
+          "durationSec": 757,
+          "duration": "12:37",
+          "views": 327,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/VdmbdmanE0M/mqdefault.jpg"
+        },
+        {
+          "id": "Rl5N29YkU0A",
+          "title": "The Lechuza | Dark Hour Tales | Season 8 Episode 4 | Folklore Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=Rl5N29YkU0A",
+          "durationSec": 637,
+          "duration": "10:37",
+          "views": 68,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/Rl5N29YkU0A/mqdefault.jpg"
+        },
+        {
+          "id": "8QX5ODHB3jE",
+          "title": "The Scarecrow Outside | Dark Hour Tales | Season 8 Episode 3 | Supernatural Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=8QX5ODHB3jE",
+          "durationSec": 602,
+          "duration": "10:02",
+          "views": 116,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/8QX5ODHB3jE/mqdefault.jpg"
+        },
+        {
+          "id": "No2iBJ93dZ8",
+          "title": "The Shapeshifter | Dark Hour Tales | Season 8 Episode 2 | Psychological Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=No2iBJ93dZ8",
+          "durationSec": 617,
+          "duration": "10:17",
+          "views": 139,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/No2iBJ93dZ8/mqdefault.jpg"
+        },
+        {
+          "id": "Lk3AfXp1jpg",
+          "title": "The Voice in the Attic | Dark Hour Tales | Season 8 Episode 1 | Paranormal Horror Audio Story",
+          "url": "https://www.youtube.com/watch?v=Lk3AfXp1jpg",
+          "durationSec": 635,
+          "duration": "10:35",
+          "views": 9000,
+          "ageDays": 28,
+          "ago": "4w ago",
+          "thumb": "https://i.ytimg.com/vi/Lk3AfXp1jpg/mqdefault.jpg"
+        },
+        {
+          "id": "ZyCGRT-c0O0",
+          "title": "Who Betrayed the Gunpowder Plot? | Dark Hour Truths | True Unsolved Audio Mystery",
+          "url": "https://www.youtube.com/watch?v=ZyCGRT-c0O0",
+          "durationSec": 848,
+          "duration": "14:08",
+          "views": 85,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/ZyCGRT-c0O0/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T23:07:14.246Z",
+      "foundVia": [
+        {
+          "title": "The Scarecrow | Dark Hour Tales | Season 6 Episode 2 | Supernatural Horror Audio Story",
+          "href": "/watch?v=tAMBdSdiPao&pp=ygUTc3VwZXJuYXR1cmFsIHNhaXNvbg%3D%3D",
+          "views": 41000,
+          "age": 0
+        }
+      ]
+    },
+    {
       "href": "/@CaseOhAteMyFood",
       "url": "https://www.youtube.com/@CaseOhAteMyFood",
       "status": "ok",
@@ -3741,6 +4133,202 @@
           "href": "/watch?v=Ntzkx340k64&pp=ygUSc3VwZXJuYXR1cmFsIHJlY2Fw0gcJCXIIAYcqIYzv",
           "views": 4500,
           "age": 7
+        }
+      ]
+    },
+    {
+      "href": "/@liquid-dusk",
+      "url": "https://www.youtube.com/@liquid-dusk",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "Twisted Tower | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "Case 0: The Witch - Dark Horror Shooter like Alan Wake | Gameplay Walkthrough No Commentary | 4K",
+        "Beyond: Two Souls | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "Opaldune - Sci-Fi Survival Horror | Gameplay Walkthrough No Commentary | 4K",
+        "Resident Evil 3 Remake | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "Valken - Tactical Zombie Survival | Gameplay Walkthrough No Commentary | 4K",
+        "Otherside Tapes: Favela | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "Metal Eden | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "NEW UNREAL Games like HALF-LIFE ALYX Coming in 2027",
+        "Titanfall 2 | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "Echoes of the End: Enhanced Edition | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "ATMOSFAR - Adventure on Floating Islands | Gameplay Walkthrough No Commentary | 4K",
+        "ANOMALITH - Japanese Supernatural Survival | Gameplay Walkthrough No Commentary | 4K",
+        "FIRE AND ASHES | Full Game Walkthrough Gameplay No Commentary | 4K",
+        "Dead Space Remake | FULL GAME Walkthrough Gameplay No Commentary | 4K"
+      ],
+      "name": "Liquid Dusk",
+      "handle": "@liquid-dusk",
+      "avatar": "https://yt3.googleusercontent.com/mJwAjTH_YMPph1IP9Rhw3l0XPEfOYu2MpAVtNlTDQzSKx2yQrT81F3xNC8gvV8RNNRsX3igZBg=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 1050,
+      "totalVideosHdr": 31,
+      "joined": "Aug 12, 2026",
+      "country": "Poland",
+      "description": "🌌 Full walkthroughs, gameplays, and showcases featuring indie gems, survival horrors, thrillers, RPGs, and adventure games.\n\n🎬 Subscribe for your dose of gaming!",
+      "language": "pt",
+      "firstVideoDate": "2026-11-11T23:04:12.513Z",
+      "firstVideoApprox": true,
+      "firstVideoSource": "relative",
+      "firstVideoAgeDays": 21,
+      "longCount": 31,
+      "shortsCount": 0,
+      "longViews": 533900,
+      "totalViews": 537599,
+      "avgViews": 17223,
+      "viewsPerDay": 25424,
+      "bestVideo": {
+        "id": "GLRVSwtsG50",
+        "title": "ALIEN: Rogue Incursion | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+        "url": "https://www.youtube.com/watch?v=GLRVSwtsG50",
+        "durationSec": 14704,
+        "duration": "4:05:04",
+        "views": 128000,
+        "ageDays": 0,
+        "ago": "2mo ago",
+        "thumb": "https://i.ytimg.com/vi/GLRVSwtsG50/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "wVclmjfNJqk",
+          "title": "Twisted Tower | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=wVclmjfNJqk",
+          "durationSec": 14549,
+          "duration": "4:02:29",
+          "views": 708,
+          "ageDays": 0,
+          "ago": "8h ago",
+          "thumb": "https://i.ytimg.com/vi/wVclmjfNJqk/mqdefault.jpg"
+        },
+        {
+          "id": "2B1-vHDsO9o",
+          "title": "Case 0: The Witch - Dark Horror Shooter like Alan Wake | Gameplay Walkthrough No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=2B1-vHDsO9o",
+          "durationSec": 667,
+          "duration": "11:07",
+          "views": 6600,
+          "ageDays": 3,
+          "ago": "3d ago",
+          "thumb": "https://i.ytimg.com/vi/2B1-vHDsO9o/mqdefault.jpg"
+        },
+        {
+          "id": "H5EvVoIwk78",
+          "title": "Beyond: Two Souls | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=H5EvVoIwk78",
+          "durationSec": 28843,
+          "duration": "8:00:43",
+          "views": 2300,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/H5EvVoIwk78/mqdefault.jpg"
+        },
+        {
+          "id": "nWZs47e4k_8",
+          "title": "Opaldune - Sci-Fi Survival Horror | Gameplay Walkthrough No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=nWZs47e4k_8",
+          "durationSec": 2945,
+          "duration": "49:05",
+          "views": 24000,
+          "ageDays": 9,
+          "ago": "9d ago",
+          "thumb": "https://i.ytimg.com/vi/nWZs47e4k_8/mqdefault.jpg"
+        },
+        {
+          "id": "pzwKOF_xqi8",
+          "title": "Resident Evil 3 Remake | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=pzwKOF_xqi8",
+          "durationSec": 17599,
+          "duration": "4:53:19",
+          "views": 1500,
+          "ageDays": 12,
+          "ago": "12d ago",
+          "thumb": "https://i.ytimg.com/vi/pzwKOF_xqi8/mqdefault.jpg"
+        },
+        {
+          "id": "EpDYqVB5TPA",
+          "title": "Valken - Tactical Zombie Survival | Gameplay Walkthrough No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=EpDYqVB5TPA",
+          "durationSec": 1257,
+          "duration": "20:57",
+          "views": 7900,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/EpDYqVB5TPA/mqdefault.jpg"
+        },
+        {
+          "id": "cV19kpMBDFU",
+          "title": "Otherside Tapes: Favela | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=cV19kpMBDFU",
+          "durationSec": 7044,
+          "duration": "1:57:24",
+          "views": 743,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/cV19kpMBDFU/mqdefault.jpg"
+        },
+        {
+          "id": "QBHVWmqbsIs",
+          "title": "Metal Eden | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=QBHVWmqbsIs",
+          "durationSec": 16678,
+          "duration": "4:37:58",
+          "views": 30000,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/QBHVWmqbsIs/mqdefault.jpg"
+        },
+        {
+          "id": "GsvIG-L4ZG0",
+          "title": "NEW UNREAL Games like HALF-LIFE ALYX Coming in 2027",
+          "url": "https://www.youtube.com/watch?v=GsvIG-L4ZG0",
+          "durationSec": 2240,
+          "duration": "37:20",
+          "views": 1000,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/GsvIG-L4ZG0/mqdefault.jpg"
+        },
+        {
+          "id": "crgQvHri0xE",
+          "title": "Titanfall 2 | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=crgQvHri0xE",
+          "durationSec": 13150,
+          "duration": "3:39:10",
+          "views": 21000,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/crgQvHri0xE/mqdefault.jpg"
+        },
+        {
+          "id": "7fS2JSmKm_c",
+          "title": "Echoes of the End: Enhanced Edition | FULL GAME Walkthrough Gameplay No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=7fS2JSmKm_c",
+          "durationSec": 35522,
+          "duration": "9:52:02",
+          "views": 7600,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/7fS2JSmKm_c/mqdefault.jpg"
+        },
+        {
+          "id": "VF3H0ooTEls",
+          "title": "ATMOSFAR - Adventure on Floating Islands | Gameplay Walkthrough No Commentary | 4K",
+          "url": "https://www.youtube.com/watch?v=VF3H0ooTEls",
+          "durationSec": 6183,
+          "duration": "1:43:03",
+          "views": 1800,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/VF3H0ooTEls/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T23:04:12.514Z",
+      "foundVia": [
+        {
+          "title": "ANOMALITH - Japanese Supernatural Survival | Gameplay Walkthrough No Commentary | 4K",
+          "href": "/watch?v=DWvS5oIYT24&pp=ygUUc3VwZXJuYXR1cmFsIGRldXRzY2g%3D",
+          "views": 57000,
+          "age": 0
         }
       ]
     },
@@ -4947,6 +5535,208 @@
           "href": "/watch?v=d9zUJHf1l34&pp=ygUTc3VwZXJuYXR1cmFsIHPDqXJpZQ%3D%3D",
           "views": 3200,
           "age": 2
+        }
+      ]
+    },
+    {
+      "href": "/@UnshakeableFaithMindset",
+      "url": "https://www.youtube.com/@UnshakeableFaithMindset",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "THE SECRETS OF SPIRITUAL AUTHORITY FOR THE LAST DAYS CHURCH! | TEACHING BY KENNETH E. HAGIN",
+        "THE HOLY SPIRIT Gives You DIRECTION in Prayer! | Words of Wisdom Explained — Kenneth E. Hagin",
+        "MOUNTAIN-MOVING FAITH: Speak to DEBT & Win | Kenneth E. Hagin Faith Teaching",
+        "DISCOVER THE POWER OF TONGUES — Charge Your Spirit Like a Battery | Kenneth E. Hagin Teaching",
+        "7 FAITH DECREES That Put FEAR, LACK & SICKNESS Underfoot | Faith Teaching By Kenneth E. Hagin",
+        "STAND IN FAITH When NOTHING CHANGES — SPEAK, ACT & SEE GOD MOVE | KENNETH E. HAGIN FAITH TEACHING",
+        "BEFORE YOU SLEEP, SAY THIS! Cast Every Care on God & Rest in FAITH | Teaching By Kenneth E. Hagin",
+        "FAITH RESET: 90-Minute Word & Authority Bootcamp | KENNETH E. HAGIN FAITH TEACHING",
+        "PRAY IN THE SPIRIT Until PEACE COMES— Most Believers Miss  | Teaching By Kenneth E. Hagin",
+        "THE LAW OF FAITH: Why Your FEELINGS CAN’T STOP MIRACLES! | KENNETH E. HAGIN FAITH TEACHING",
+        "FAITH vs WORKS: The ORDER That UNLOCKS VICTORY! | Faith Teaching By Kenneth E. Hagin",
+        "12 FAITH REFORMS IN 7 DAYS_ REWIRE YOUR LIFE WITH GOD'S WORD FAST NOW! | KENNETH E. HAGIN TEACHING",
+        "PRAYING IN TONGUES: Stay SPIRITUALLY CHARGED & Unlock SUPERNATURAL GIFTS | Kenneth E. Hagin Teaching",
+        "Speak This Before Sleep & Wake Up Healed Again and Again! | Teaching By Kenneth E. Hagin",
+        "DON’T STOP PRAYING! Your Miracle Is CLOSER Than You Think | Kenneth E. Hagin Teaching"
+      ],
+      "name": "Unshakeable Faith & Mindset",
+      "handle": "@UnshakeableFaithMindset",
+      "avatar": "https://yt3.googleusercontent.com/4xJkDIVC6Q-y_yUieELQuLLKHqx7pV_z7D_M2LeMAv6cpEPULA_aKkUAkNu7l9PmoylLA5Jc=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 2740,
+      "totalVideosHdr": 231,
+      "joined": "",
+      "country": "",
+      "description": "",
+      "language": "en",
+      "firstVideoDate": "2026-11-04T23:10:32.688Z",
+      "firstVideoApprox": true,
+      "firstVideoSource": "relative",
+      "firstVideoAgeDays": 28,
+      "longCount": 210,
+      "shortsCount": 210,
+      "longViews": 363792,
+      "totalViews": 0,
+      "avgViews": 1732,
+      "viewsPerDay": 12993,
+      "bestVideo": {
+        "id": "bfYZcvhwupA",
+        "title": "COMMAND YOUR DAY BEFORE IT DOES — KENNETH E. HAGIN Morning Faith Teaching",
+        "url": "https://www.youtube.com/watch?v=bfYZcvhwupA",
+        "durationSec": 1453,
+        "duration": "24:13",
+        "views": 27000,
+        "ageDays": 0,
+        "ago": "2mo ago",
+        "thumb": "https://i.ytimg.com/vi/bfYZcvhwupA/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "31Mo2MGxfoU",
+          "title": "THE SECRETS OF SPIRITUAL AUTHORITY FOR THE LAST DAYS CHURCH! | TEACHING BY KENNETH E. HAGIN",
+          "url": "https://www.youtube.com/watch?v=31Mo2MGxfoU",
+          "durationSec": 2094,
+          "duration": "34:54",
+          "views": 655,
+          "ageDays": 0,
+          "ago": "11h ago",
+          "thumb": "https://i.ytimg.com/vi/31Mo2MGxfoU/mqdefault.jpg"
+        },
+        {
+          "id": "ZXTgH4x9YgE",
+          "title": "THE HOLY SPIRIT Gives You DIRECTION in Prayer! | Words of Wisdom Explained — Kenneth E. Hagin",
+          "url": "https://www.youtube.com/watch?v=ZXTgH4x9YgE",
+          "durationSec": 3527,
+          "duration": "58:47",
+          "views": 2600,
+          "ageDays": 3,
+          "ago": "3d ago",
+          "thumb": "https://i.ytimg.com/vi/ZXTgH4x9YgE/mqdefault.jpg"
+        },
+        {
+          "id": "yGeCs5lWhEE",
+          "title": "MOUNTAIN-MOVING FAITH: Speak to DEBT & Win | Kenneth E. Hagin Faith Teaching",
+          "url": "https://www.youtube.com/watch?v=yGeCs5lWhEE",
+          "durationSec": 2587,
+          "duration": "43:07",
+          "views": 839,
+          "ageDays": 4,
+          "ago": "4d ago",
+          "thumb": "https://i.ytimg.com/vi/yGeCs5lWhEE/mqdefault.jpg"
+        },
+        {
+          "id": "9g3w4ru3-ds",
+          "title": "DISCOVER THE POWER OF TONGUES — Charge Your Spirit Like a Battery | Kenneth E. Hagin Teaching",
+          "url": "https://www.youtube.com/watch?v=9g3w4ru3-ds",
+          "durationSec": 2905,
+          "duration": "48:25",
+          "views": 669,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/9g3w4ru3-ds/mqdefault.jpg"
+        },
+        {
+          "id": "ybYfPiQYow4",
+          "title": "7 FAITH DECREES That Put FEAR, LACK & SICKNESS Underfoot | Faith Teaching By Kenneth E. Hagin",
+          "url": "https://www.youtube.com/watch?v=ybYfPiQYow4",
+          "durationSec": 3109,
+          "duration": "51:49",
+          "views": 1100,
+          "ageDays": 6,
+          "ago": "6d ago",
+          "thumb": "https://i.ytimg.com/vi/ybYfPiQYow4/mqdefault.jpg"
+        },
+        {
+          "id": "uRtGY2fh5Cg",
+          "title": "STAND IN FAITH When NOTHING CHANGES — SPEAK, ACT & SEE GOD MOVE | KENNETH E. HAGIN FAITH TEACHING",
+          "url": "https://www.youtube.com/watch?v=uRtGY2fh5Cg",
+          "durationSec": 3257,
+          "duration": "54:17",
+          "views": 10000,
+          "ageDays": 7,
+          "ago": "7d ago",
+          "thumb": "https://i.ytimg.com/vi/uRtGY2fh5Cg/mqdefault.jpg"
+        },
+        {
+          "id": "EwTNZrOlOfQ",
+          "title": "BEFORE YOU SLEEP, SAY THIS! Cast Every Care on God & Rest in FAITH | Teaching By Kenneth E. Hagin",
+          "url": "https://www.youtube.com/watch?v=EwTNZrOlOfQ",
+          "durationSec": 2211,
+          "duration": "36:51",
+          "views": 897,
+          "ageDays": 8,
+          "ago": "8d ago",
+          "thumb": "https://i.ytimg.com/vi/EwTNZrOlOfQ/mqdefault.jpg"
+        },
+        {
+          "id": "IFzyvGCXEp8",
+          "title": "FAITH RESET: 90-Minute Word & Authority Bootcamp | KENNETH E. HAGIN FAITH TEACHING",
+          "url": "https://www.youtube.com/watch?v=IFzyvGCXEp8",
+          "durationSec": 3517,
+          "duration": "58:37",
+          "views": 1100,
+          "ageDays": 9,
+          "ago": "9d ago",
+          "thumb": "https://i.ytimg.com/vi/IFzyvGCXEp8/mqdefault.jpg"
+        },
+        {
+          "id": "YcfJRnfkQ28",
+          "title": "PRAY IN THE SPIRIT Until PEACE COMES— Most Believers Miss  | Teaching By Kenneth E. Hagin",
+          "url": "https://www.youtube.com/watch?v=YcfJRnfkQ28",
+          "durationSec": 2109,
+          "duration": "35:09",
+          "views": 874,
+          "ageDays": 10,
+          "ago": "10d ago",
+          "thumb": "https://i.ytimg.com/vi/YcfJRnfkQ28/mqdefault.jpg"
+        },
+        {
+          "id": "0RrWr5uFIrs",
+          "title": "THE LAW OF FAITH: Why Your FEELINGS CAN’T STOP MIRACLES! | KENNETH E. HAGIN FAITH TEACHING",
+          "url": "https://www.youtube.com/watch?v=0RrWr5uFIrs",
+          "durationSec": 2967,
+          "duration": "49:27",
+          "views": 1100,
+          "ageDays": 11,
+          "ago": "11d ago",
+          "thumb": "https://i.ytimg.com/vi/0RrWr5uFIrs/mqdefault.jpg"
+        },
+        {
+          "id": "8YWOmrXr_YE",
+          "title": "FAITH vs WORKS: The ORDER That UNLOCKS VICTORY! | Faith Teaching By Kenneth E. Hagin",
+          "url": "https://www.youtube.com/watch?v=8YWOmrXr_YE",
+          "durationSec": 3137,
+          "duration": "52:17",
+          "views": 794,
+          "ageDays": 12,
+          "ago": "12d ago",
+          "thumb": "https://i.ytimg.com/vi/8YWOmrXr_YE/mqdefault.jpg"
+        },
+        {
+          "id": "OQ-qkYvxnEE",
+          "title": "12 FAITH REFORMS IN 7 DAYS_ REWIRE YOUR LIFE WITH GOD'S WORD FAST NOW! | KENNETH E. HAGIN TEACHING",
+          "url": "https://www.youtube.com/watch?v=OQ-qkYvxnEE",
+          "durationSec": 3278,
+          "duration": "54:38",
+          "views": 763,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/OQ-qkYvxnEE/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T23:10:32.707Z",
+      "foundVia": [
+        {
+          "title": "HOW TO DEFEAT ANXIETY & WALK IN SUPERNATURAL PEACE EVERY DAY | Teaching By Kenneth E. Hagin",
+          "href": "/watch?v=FNF7Z4go7AI&t=320s&pp=ygUcc3VwZXJuYXR1cmFsIHp1c2FtbWVuZmFzc3VuZw%3D%3D",
+          "views": 4300,
+          "age": 28
+        },
+        {
+          "title": "HOW TO DEFEAT ANXIETY & WALK IN SUPERNATURAL PEACE EVERY DAY | Teaching By Kenneth E. Hagin",
+          "href": "/watch?v=FNF7Z4go7AI&t=320s&pp=ygUcc3VwZXJuYXR1cmFsIHp1c2FtbWVuZmFzc3VuZ9IHCQlyCAGHKiGM7w%3D%3D",
+          "views": 4300,
+          "age": 28
         }
       ]
     },
@@ -7144,6 +7934,202 @@
       ]
     },
     {
+      "href": "/@PrésenceIntérieure-1.6m",
+      "url": "https://www.youtube.com/@PrésenceIntérieure-1.6m",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "REDEEMED FROM SICKNESS: WALKING IN DIVINE HEALTH BY FAITH | KENNETH E HAGIN",
+        "ANGELS MOVE WHEN YOU SPEAK — Kenneth E Hagin: Room 307 & the ONE VERSE That Unlocked Heaven",
+        "YOUR FINANCIAL MIRACLE IS CLOSER THAN YOU THINK!",
+        "GOD’S WORD IS MEDICINE: How to HEAR, SEE, SAY & STORE for Healing (Kenneth E Hagin)",
+        "STOP FEARING MONEY & BAD NEWS — PSALM 112 FINANCIAL FAITH |",
+        "The Financial Breakthrough Psalm They Never Told You About! (Read 3 Times) — Kenneth E. Hagin",
+        "Your Problem Is Not Bigger Than God's Plan",
+        "COMMAND MONEY TO COME IN JESUS’ NAME | Powerful Message by  DR Dr. Myles Munroe",
+        "Put God First / DR. Myles Munroe.",
+        "The Prayer That Brings Money from Unseen Sources / DR. Myles Munroe Secret to Divine Prosperity",
+        "I SHALL NOT WANT! | Dr. Myles Munroe's Debt-Free Faith Blueprint from Psalm 23",
+        "God Is Exposing the Evil Around You — Pay Attention",
+        "THREE DAYS OF DARKNESS: The Signs The Saints Said Would Appear First | Fr Jim Blount",
+        "5 WORDS That Bring an OVERNIGHT MIRACLE While You Sleep at Night",
+        "What Happens to the Soul After 60 — The Shocking Truth No One Told You"
+      ],
+      "name": "Faith Legacy",
+      "handle": "@PrésenceIntérieure-1.6m",
+      "avatar": "https://yt3.googleusercontent.com/0dGEmlkfNAXxogB95m7pGJvnhsU9aGc1UFcFbrBGVmP7h-y0jwCN__4zaVMyR2k-rbuOywL8xfw=s72-c-k-c0x00ffffff-no-rj",
+      "subs": 0,
+      "totalVideosHdr": 0,
+      "joined": "May 3, 2026",
+      "country": "United States",
+      "description": "**Welcome to Faith Legacy** — your destination for Bible-based teachings, faith-building messages, prayer, healing scriptures, and Christian encouragement. Inspired by the teaching approach of Kenneth E. Hagin, our original content is designed to help you grow in faith, deepen your relationship with Jesus Christ, and live according to God's Word.\n\n**Faith Legacy** is an independent Christian educa",
+      "language": "en",
+      "firstVideoDate": "2026-11-04T23:07:39.582Z",
+      "firstVideoApprox": true,
+      "firstVideoSource": "relative",
+      "firstVideoAgeDays": 28,
+      "longCount": 138,
+      "shortsCount": 0,
+      "longViews": 171600,
+      "totalViews": 173664,
+      "avgViews": 1243,
+      "viewsPerDay": 6129,
+      "bestVideo": {
+        "id": "Yo0jBSUP8XY",
+        "title": "I SHALL NOT WANT! Kenneth E. Hagin's Debt-Free Faith Blueprint from Psalm 23",
+        "url": "https://www.youtube.com/watch?v=Yo0jBSUP8XY",
+        "durationSec": 1589,
+        "duration": "26:29",
+        "views": 27000,
+        "ageDays": 0,
+        "ago": "5mo ago",
+        "thumb": "https://i.ytimg.com/vi/Yo0jBSUP8XY/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "Ajrdx0awjus",
+          "title": "REDEEMED FROM SICKNESS: WALKING IN DIVINE HEALTH BY FAITH | KENNETH E HAGIN",
+          "url": "https://www.youtube.com/watch?v=Ajrdx0awjus",
+          "durationSec": 2310,
+          "duration": "38:30",
+          "views": 38,
+          "ageDays": 11,
+          "ago": "11d ago",
+          "thumb": "https://i.ytimg.com/vi/Ajrdx0awjus/mqdefault.jpg"
+        },
+        {
+          "id": "N1kM62p3jSE",
+          "title": "ANGELS MOVE WHEN YOU SPEAK — Kenneth E Hagin: Room 307 & the ONE VERSE That Unlocked Heaven",
+          "url": "https://www.youtube.com/watch?v=N1kM62p3jSE",
+          "durationSec": 2343,
+          "duration": "39:03",
+          "views": 69,
+          "ageDays": 12,
+          "ago": "12d ago",
+          "thumb": "https://i.ytimg.com/vi/N1kM62p3jSE/mqdefault.jpg"
+        },
+        {
+          "id": "JPwuBuUHxYs",
+          "title": "YOUR FINANCIAL MIRACLE IS CLOSER THAN YOU THINK!",
+          "url": "https://www.youtube.com/watch?v=JPwuBuUHxYs",
+          "durationSec": 1634,
+          "duration": "27:14",
+          "views": 68,
+          "ageDays": 13,
+          "ago": "13d ago",
+          "thumb": "https://i.ytimg.com/vi/JPwuBuUHxYs/mqdefault.jpg"
+        },
+        {
+          "id": "ndvT1ilFc1s",
+          "title": "GOD’S WORD IS MEDICINE: How to HEAR, SEE, SAY & STORE for Healing (Kenneth E Hagin)",
+          "url": "https://www.youtube.com/watch?v=ndvT1ilFc1s",
+          "durationSec": 2709,
+          "duration": "45:09",
+          "views": 15,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/ndvT1ilFc1s/mqdefault.jpg"
+        },
+        {
+          "id": "M0kiIOP5EPE",
+          "title": "STOP FEARING MONEY & BAD NEWS — PSALM 112 FINANCIAL FAITH |",
+          "url": "https://www.youtube.com/watch?v=M0kiIOP5EPE",
+          "durationSec": 2331,
+          "duration": "38:51",
+          "views": 77,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/M0kiIOP5EPE/mqdefault.jpg"
+        },
+        {
+          "id": "I-DTTvd6kLA",
+          "title": "The Financial Breakthrough Psalm They Never Told You About! (Read 3 Times) — Kenneth E. Hagin",
+          "url": "https://www.youtube.com/watch?v=I-DTTvd6kLA",
+          "durationSec": 914,
+          "duration": "15:14",
+          "views": 41,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/I-DTTvd6kLA/mqdefault.jpg"
+        },
+        {
+          "id": "Kui1TxfxsSY",
+          "title": "Your Problem Is Not Bigger Than God's Plan",
+          "url": "https://www.youtube.com/watch?v=Kui1TxfxsSY",
+          "durationSec": 1862,
+          "duration": "31:02",
+          "views": 12,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/Kui1TxfxsSY/mqdefault.jpg"
+        },
+        {
+          "id": "yZRNddDc8_0",
+          "title": "COMMAND MONEY TO COME IN JESUS’ NAME | Powerful Message by  DR Dr. Myles Munroe",
+          "url": "https://www.youtube.com/watch?v=yZRNddDc8_0",
+          "durationSec": 1925,
+          "duration": "32:05",
+          "views": 39,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/yZRNddDc8_0/mqdefault.jpg"
+        },
+        {
+          "id": "Qu72hoRIZLY",
+          "title": "Put God First / DR. Myles Munroe.",
+          "url": "https://www.youtube.com/watch?v=Qu72hoRIZLY",
+          "durationSec": 2314,
+          "duration": "38:34",
+          "views": 23,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/Qu72hoRIZLY/mqdefault.jpg"
+        },
+        {
+          "id": "HpoKvlKJPlo",
+          "title": "The Prayer That Brings Money from Unseen Sources / DR. Myles Munroe Secret to Divine Prosperity",
+          "url": "https://www.youtube.com/watch?v=HpoKvlKJPlo",
+          "durationSec": 2722,
+          "duration": "45:22",
+          "views": 97,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/HpoKvlKJPlo/mqdefault.jpg"
+        },
+        {
+          "id": "lxrTOA2GAV8",
+          "title": "I SHALL NOT WANT! | Dr. Myles Munroe's Debt-Free Faith Blueprint from Psalm 23",
+          "url": "https://www.youtube.com/watch?v=lxrTOA2GAV8",
+          "durationSec": 1926,
+          "duration": "32:06",
+          "views": 63,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/lxrTOA2GAV8/mqdefault.jpg"
+        },
+        {
+          "id": "8hP7NJLP4P0",
+          "title": "God Is Exposing the Evil Around You — Pay Attention",
+          "url": "https://www.youtube.com/watch?v=8hP7NJLP4P0",
+          "durationSec": 2242,
+          "duration": "37:22",
+          "views": 116,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/8hP7NJLP4P0/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T23:07:39.583Z",
+      "foundVia": [
+        {
+          "title": "HOW TO ACTIVATE SUPERNATURAL FINANCIAL BREAKTHROUGH THROUGH FAITH | Kenneth E. Hagin",
+          "href": "/watch?v=EWMZFz8gkXQ&t=1325s&pp=ygUcc3VwZXJuYXR1cmFsIHp1c2FtbWVuZmFzc3VuZw%3D%3D",
+          "views": 11000,
+          "age": 0
+        }
+      ]
+    },
+    {
       "href": "/@YouveBeenWarnedTV",
       "url": "https://www.youtube.com/@YouveBeenWarnedTV",
       "status": "ok",
@@ -8691,7 +9677,7 @@
       "country": "United States",
       "description": "Watching lots of TV, movies & YouTube and probably getting hungry while doing so\n\nCURRENTLY WATCHING:\n* SUPERNATURAL\n\n~Posting at 2pm EST on upload days, check the Posts tab for current upload schedule~",
       "language": "en",
-      "firstVideoDate": "2026-11-11T22:54:10.426Z",
+      "firstVideoDate": "2026-11-11T23:16:11.343Z",
       "firstVideoApprox": true,
       "firstVideoSource": "relative",
       "firstVideoAgeDays": 21,
@@ -8846,25 +9832,25 @@
           "thumb": "https://i.ytimg.com/vi/Tw-J8k8n58A/mqdefault.jpg"
         }
       ],
-      "checkedAt": "2026-12-02T22:54:10.426Z",
+      "checkedAt": "2026-12-02T23:16:11.343Z",
       "foundVia": [
         {
-          "title": "THE SLICE GIRLS | SUPERANTURAL S7E13 FIRST REACTION",
-          "href": "/watch?v=WjeV0p2HGoU&pp=ygUXc3VwZXJuYXR1cmFsIHdpbmNoZXN0ZXI%3D",
-          "views": 617,
-          "age": 0
-        },
-        {
-          "title": "THE SLICE GIRLS | SUPERANTURAL S7E13 FIRST REACTION",
-          "href": "/watch?v=WjeV0p2HGoU&pp=ygUTc3VwZXJuYXR1cmFsIHNlYXNvbg%3D%3D",
-          "views": 617,
-          "age": 0
-        },
-        {
           "title": "SURVIVAL OF THE FITTEST | SUPERNATURAL S7E23 FINALE FIRST REACTION",
-          "href": "/watch?v=XAdqy3AsY1Q&pp=ygUTc3VwZXJuYXR1cmFsIHNlYXNvbg%3D%3D",
+          "href": "/watch?v=XAdqy3AsY1Q&pp=ygUTc3VwZXJuYXR1cmFsIHNhaXNvbg%3D%3D",
           "views": 528,
           "age": 5
+        },
+        {
+          "title": "LAZARUS RISING | SUPERNATURAL S4E1 REACTION",
+          "href": "/watch?v=RkVpaUjGLww&pp=ygUWc3VwZXJuYXR1cmFsIHLDqWFjdGlvbg%3D%3D",
+          "views": 2300,
+          "age": 0
+        },
+        {
+          "title": "TWO MINUTES TO MIDNIGHT | SUPERNATURAL S5E21 REACTION",
+          "href": "/watch?v=yQZ1CybIyDI&pp=ygUWc3VwZXJuYXR1cmFsIHLDqWFjdGlvbg%3D%3D",
+          "views": 2200,
+          "age": 0
         }
       ]
     },
@@ -9199,6 +10185,202 @@
           "title": "I Nearly Ended My Recording Because of The Bugs... (NOT JOKING) | Supernatural Episode 8",
           "href": "/watch?v=gQZ1P7WZZUc&pp=ygUTd2luY2hlc3RlciBicm90aGVycw%3D%3D",
           "views": 593,
+          "age": 0
+        }
+      ]
+    },
+    {
+      "href": "/@karinebd2372",
+      "url": "https://www.youtube.com/@karinebd2372",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "L'étrange esprit du loup des patates #supernatural #folklore",
+        "L'épouvantail de Supernatural vient-il d'une vraie légende?",
+        "Quand les pubs sèment la PANIQUE",
+        "L'histoire vraie qui a inspiré Eddie Munson",
+        "Ils ont invoqué Bloody Mary… et racontent leur expérience",
+        "Les épisodes pour enfants qui nous ont TRAUMATISÉS",
+        "Quand l’horreur de la télé s’inspire de la réalité",
+        "L’épisode de Supernatural qui n’avait AUCUN monstre... juste des humains",
+        "Ghostwatch : l'émission que la BBC a tenté d'ENTERRER",
+        "Tout ce que j'ai vu et lu pour Septembre et Août 2026!",
+        "L'HORRIFIQUE histoire vraie qui a inspiré Diablo 2",
+        "Supernatural a mélangé trois légendes urbaines sans qu'on le sache.",
+        "Dean contre… Dean ? | Supernatural VS le vrai folklore du Shapeshifter",
+        "Pourquoi Resident Evil fait peur...et pourquoi j'ai enfin espoir pour le film",
+        "L'épisode de télé tellement TERRIFIANT qu'il a été banni"
+      ],
+      "name": "Karine BD",
+      "handle": "@karinebd2372",
+      "avatar": "https://yt3.googleusercontent.com/WcOkxWKs3JGXrHCGhNloUavnBQFBiqndqpdcuTyoZB-zXpnOUlfkhOs4biOtXKdvy_M8YVtA=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 517,
+      "totalVideosHdr": 25,
+      "joined": "May 28, 2013",
+      "country": "Canada",
+      "description": "J’aime parler de films, de jeux, de série télé, d’histoire et de folklore! :)",
+      "language": "fr",
+      "firstVideoDate": "2026-11-11T23:18:04.466Z",
+      "firstVideoApprox": true,
+      "firstVideoSource": "relative",
+      "firstVideoAgeDays": 21,
+      "longCount": 24,
+      "shortsCount": 1,
+      "longViews": 62614,
+      "totalViews": 63638,
+      "avgViews": 2609,
+      "viewsPerDay": 2982,
+      "bestVideo": {
+        "id": "2ZTPlB8GsWo",
+        "title": "L'épisode de télé tellement TERRIFIANT qu'il a été banni",
+        "url": "https://www.youtube.com/watch?v=2ZTPlB8GsWo",
+        "durationSec": 1248,
+        "duration": "20:48",
+        "views": 39000,
+        "ageDays": 0,
+        "ago": "2mo ago",
+        "thumb": "https://i.ytimg.com/vi/2ZTPlB8GsWo/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "Wxd2pYZt6DM",
+          "title": "L'épouvantail de Supernatural vient-il d'une vraie légende?",
+          "url": "https://www.youtube.com/watch?v=Wxd2pYZt6DM",
+          "durationSec": 1635,
+          "duration": "27:15",
+          "views": 248,
+          "ageDays": 4,
+          "ago": "4d ago",
+          "thumb": "https://i.ytimg.com/vi/Wxd2pYZt6DM/mqdefault.jpg"
+        },
+        {
+          "id": "pA_jREO_5gg",
+          "title": "Quand les pubs sèment la PANIQUE",
+          "url": "https://www.youtube.com/watch?v=pA_jREO_5gg",
+          "durationSec": 1053,
+          "duration": "17:33",
+          "views": 419,
+          "ageDays": 11,
+          "ago": "11d ago",
+          "thumb": "https://i.ytimg.com/vi/pA_jREO_5gg/mqdefault.jpg"
+        },
+        {
+          "id": "SEEfuBHcHrI",
+          "title": "L'histoire vraie qui a inspiré Eddie Munson",
+          "url": "https://www.youtube.com/watch?v=SEEfuBHcHrI",
+          "durationSec": 1038,
+          "duration": "17:18",
+          "views": 226,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/SEEfuBHcHrI/mqdefault.jpg"
+        },
+        {
+          "id": "1lLSQvAIT5o",
+          "title": "Ils ont invoqué Bloody Mary… et racontent leur expérience",
+          "url": "https://www.youtube.com/watch?v=1lLSQvAIT5o",
+          "durationSec": 852,
+          "duration": "14:12",
+          "views": 193,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/1lLSQvAIT5o/mqdefault.jpg"
+        },
+        {
+          "id": "V3YZCXiwpD4",
+          "title": "Les épisodes pour enfants qui nous ont TRAUMATISÉS",
+          "url": "https://www.youtube.com/watch?v=V3YZCXiwpD4",
+          "durationSec": 1032,
+          "duration": "17:12",
+          "views": 512,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/V3YZCXiwpD4/mqdefault.jpg"
+        },
+        {
+          "id": "rHfkETuASi0",
+          "title": "Quand l’horreur de la télé s’inspire de la réalité",
+          "url": "https://www.youtube.com/watch?v=rHfkETuASi0",
+          "durationSec": 1513,
+          "duration": "25:13",
+          "views": 566,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/rHfkETuASi0/mqdefault.jpg"
+        },
+        {
+          "id": "kR2v-kIs1Gc",
+          "title": "L’épisode de Supernatural qui n’avait AUCUN monstre... juste des humains",
+          "url": "https://www.youtube.com/watch?v=kR2v-kIs1Gc",
+          "durationSec": 1447,
+          "duration": "24:07",
+          "views": 306,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/kR2v-kIs1Gc/mqdefault.jpg"
+        },
+        {
+          "id": "hFiC90l2eO0",
+          "title": "Ghostwatch : l'émission que la BBC a tenté d'ENTERRER",
+          "url": "https://www.youtube.com/watch?v=hFiC90l2eO0",
+          "durationSec": 988,
+          "duration": "16:28",
+          "views": 686,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/hFiC90l2eO0/mqdefault.jpg"
+        },
+        {
+          "id": "uMksAb_ceYI",
+          "title": "Tout ce que j'ai vu et lu pour Septembre et Août 2026!",
+          "url": "https://www.youtube.com/watch?v=uMksAb_ceYI",
+          "durationSec": 1666,
+          "duration": "27:46",
+          "views": 29,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/uMksAb_ceYI/mqdefault.jpg"
+        },
+        {
+          "id": "KDfr8eN7_0g",
+          "title": "L'HORRIFIQUE histoire vraie qui a inspiré Diablo 2",
+          "url": "https://www.youtube.com/watch?v=KDfr8eN7_0g",
+          "durationSec": 482,
+          "duration": "8:02",
+          "views": 855,
+          "ageDays": 0,
+          "ago": "1mo ago",
+          "thumb": "https://i.ytimg.com/vi/KDfr8eN7_0g/mqdefault.jpg"
+        },
+        {
+          "id": "AZFILDE0KaM",
+          "title": "Supernatural a mélangé trois légendes urbaines sans qu'on le sache.",
+          "url": "https://www.youtube.com/watch?v=AZFILDE0KaM",
+          "durationSec": 1123,
+          "duration": "18:43",
+          "views": 610,
+          "ageDays": 0,
+          "ago": "2mo ago",
+          "thumb": "https://i.ytimg.com/vi/AZFILDE0KaM/mqdefault.jpg"
+        },
+        {
+          "id": "Mp5Cvmb8w_M",
+          "title": "Dean contre… Dean ? | Supernatural VS le vrai folklore du Shapeshifter",
+          "url": "https://www.youtube.com/watch?v=Mp5Cvmb8w_M",
+          "durationSec": 1146,
+          "duration": "19:06",
+          "views": 652,
+          "ageDays": 0,
+          "ago": "2mo ago",
+          "thumb": "https://i.ytimg.com/vi/Mp5Cvmb8w_M/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T23:18:04.466Z",
+      "foundVia": [
+        {
+          "title": "Dean contre… Dean ? | Supernatural VS le vrai folklore du Shapeshifter",
+          "href": "/watch?v=Mp5Cvmb8w_M&t=38s&pp=ygUVc3VwZXJuYXR1cmFsIHLDqXN1bcOp",
+          "views": 652,
           "age": 0
         }
       ]
