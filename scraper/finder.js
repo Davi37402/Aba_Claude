@@ -346,6 +346,8 @@ async function analyzeChannel(page, cand) {
 async function checkPhase(browser, candidates, checked) {
   const queue = Object.values(candidates.channels)
     .filter((c) => !checked[c.href] && Object.keys(c.langs).some((l) => LANGS.includes(l)))
+    // Pré-filtro de nicho: algum vídeo encontrado na busca precisa citar o nicho (ex.: a série Supernatural)
+    .filter((c) => !cfg.seenTitleFilter || c.seenVideos.some((v) => cfg.seenTitleFilter.test(v.title)))
     .sort((a, b) => Math.max(...b.seenVideos.map((v) => v.views)) - Math.max(...a.seenVideos.map((v) => v.views)));
   console.log(`[canais] ${queue.length} canais para analisar`);
   let done = 0;

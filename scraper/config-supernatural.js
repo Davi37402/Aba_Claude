@@ -18,6 +18,8 @@ module.exports = {
     'EgYIAxABGAI%3D'        // esta semana + vídeo + > 20 min
   ],
   minSearchVideoViews: 500,
+  // Só analisa canais cujo vídeo achado na busca cita a série
+  seenTitleFilter: /supernatural|sobrenatural|winchester|castiel|nie z tego [śs]wiata|\bspn\b|destiel|crowley|jensen ackles|padalecki|\b(sam|dean)\b/i,
 
   languages: {
     pt: {

@@ -7,7 +7,9 @@ const { nicheScore } = require('./niche');
 
 const ROOT = path.join(__dirname, '..');
 const DATA_DIR = cfg.niche === 'horror' ? path.join(ROOT, 'data') : path.join(ROOT, 'data', cfg.niche);
-const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'channels.json'), 'utf8'));
+const CH_FILE = path.join(DATA_DIR, 'channels.json');
+const data = fs.existsSync(CH_FILE) ? JSON.parse(fs.readFileSync(CH_FILE, 'utf8'))
+  : { generatedAt: new Date().toISOString(), criteria: { maxFirstVideoAgeDays: cfg.maxFirstVideoAgeDays, ...cfg.performance, minLongVideoSeconds: cfg.minLongVideoSeconds }, channels: [] };
 // Se existirem os arquivos de análise (checked-*.json), junta todos os aprovados (inclui duplicados p/ dedupe abaixo)
 const checkedFiles = fs.existsSync(DATA_DIR) ? fs.readdirSync(DATA_DIR).filter((f) => /^checked.*\.json$/.test(f)) : [];
 if (checkedFiles.length) {
