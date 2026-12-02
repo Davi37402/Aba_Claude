@@ -2,3 +2,5 @@ logs/
 node_modules/
 data/candidates*.json
 data/checked*.json
+data/*/candidates*.json
+data/*/checked*.json
