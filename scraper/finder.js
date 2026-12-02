@@ -138,7 +138,7 @@ async function searchPhase(browser, candidates) {
           c.langs[lang] = (c.langs[lang] || 0) + 1;
           if (!c.seenVideos.find((s) => s.href === v.href)) { c.seenVideos.push({ title: v.title, href: v.href, views, age }); added++; }
         }
-        candidates._done[key] = true;
+        if (vids.length) candidates._done[key] = true; // busca vazia (bloqueio/erro) fica para nova tentativa
         save(CAND_FILE, candidates);
         console.log(`[busca] ${lang} "${q}" ${sp.slice(0, 6)} → ${vids.length} vídeos, ${added} novos | canais: ${Object.keys(candidates.channels).length}`);
         await page.waitForTimeout(800 + Math.random() * 1200);
