@@ -383,7 +383,7 @@ async function checkPhase(browser, candidates, checked) {
   } finally { await browser.close(); }
   // Junta os resultados de todas as execuções (checked*.json)
   const all = {};
-  for (const f of fs.readdirSync(DATA_DIR).filter((f) => /^checked.*\.json$/.test(f))) Object.assign(all, load(path.join(DATA_DIR, f), {}));
+  for (const f of fs.readdirSync(DATA_DIR).filter((f) => /^checked(?!-near).*\.json$/.test(f))) Object.assign(all, load(path.join(DATA_DIR, f), {}));
   const ok = Object.values(all).filter((r) => r.status === 'ok')
     .sort((a, b) => b.viewsPerDay - a.viewsPerDay);
   save(OUT_FILE, { generatedAt: new Date().toISOString(), criteria: { maxFirstVideoAgeDays: cfg.maxFirstVideoAgeDays, ...cfg.performance, minLongVideoSeconds: cfg.minLongVideoSeconds }, channels: ok });

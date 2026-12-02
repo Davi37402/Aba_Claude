@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T21:21:40.910Z",
+  "generatedAt": "2026-12-02T21:45:59.697Z",
   "criteria": {
-    "maxFirstVideoAgeDays": 21,
+    "maxFirstVideoAgeDays": 35,
     "minTotalViews": 10000,
     "minBestVideoViews": 5000,
     "minLongVideoSeconds": 240
@@ -1082,6 +1082,199 @@
       ]
     },
     {
+      "href": "/@WhatIfTruth-b1j",
+      "url": "https://www.youtube.com/@WhatIfTruth-b1j",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "0.00 Seconds: I Can Catch Anything, but I Can't Hug Anyone",
+        "What If Your Ears Had No Limits?",
+        "What If You Had the Worst Day Ever at School?",
+        "I Woke Up as My Crush… and She Found My 147 Photos",
+        "hat If You Woke Up Invisible… But Your Clothes Didn't?",
+        "What if you went back in time and joined a dangerous gang for the sake of your crush?",
+        "What If Life Became an RPG and You Started at Level 1?",
+        "What If You Had SUPERNATURAL INSTINCT in High School?",
+        "What If You Woke Up as a Girl?",
+        "What If Your Bully Was Secretly In Love With You?",
+        "1 Boy. 1,000 Girls. 30 Days. It Got Out of Hand",
+        "What if you could hear every thought in your girlfriend's head for 24 hours? #shorts #whatif",
+        "What If You Could Hear Your Girlfriend's Thoughts for 24 Hours?"
+      ],
+      "name": "What If Truth",
+      "handle": "@WhatIfTruth-b1j",
+      "avatar": "https://yt3.googleusercontent.com/uDQseDKb3EX-UL5PSiuDiujKS02efpG1NKhsXDkIlJug2PDsSSPVw0_V_x7S0wTvJEqUN6YTJA=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 261,
+      "totalVideosHdr": 13,
+      "joined": "Nov 11, 2026",
+      "country": "United States",
+      "description": "More info\n\twww.youtube.com/@WhatIfTruth-b1j\n\n\tUnited States\n\n\tJoined Nov 11, 2026\n\n\t261 subscribers\n\n\t13 videos\n\n\t99,078 views\nShare channel",
+      "language": "en",
+      "firstVideoDate": "2026-11-11T14:19:34.000Z",
+      "firstVideoApprox": false,
+      "firstVideoAgeDays": 21.3,
+      "longCount": 12,
+      "shortsCount": 1,
+      "longViews": 96482,
+      "totalViews": 99078,
+      "avgViews": 8040,
+      "viewsPerDay": 4531,
+      "bestVideo": {
+        "id": "8lZ5leRJ8zs",
+        "title": "What If You Had SUPERNATURAL INSTINCT in High School?",
+        "url": "https://www.youtube.com/watch?v=8lZ5leRJ8zs",
+        "durationSec": 780,
+        "duration": "13:00",
+        "views": 93000,
+        "ageDays": 14,
+        "ago": "2w ago",
+        "thumb": "https://i.ytimg.com/vi/8lZ5leRJ8zs/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "D3Z18zsbwBQ",
+          "title": "0.00 Seconds: I Can Catch Anything, but I Can't Hug Anyone",
+          "url": "https://www.youtube.com/watch?v=D3Z18zsbwBQ",
+          "durationSec": 459,
+          "duration": "7:39",
+          "views": 150,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/D3Z18zsbwBQ/mqdefault.jpg"
+        },
+        {
+          "id": "dvTX47Ii_hs",
+          "title": "What If Your Ears Had No Limits?",
+          "url": "https://www.youtube.com/watch?v=dvTX47Ii_hs",
+          "durationSec": 558,
+          "duration": "9:18",
+          "views": 110,
+          "ageDays": 11,
+          "ago": "11d ago",
+          "thumb": "https://i.ytimg.com/vi/dvTX47Ii_hs/mqdefault.jpg"
+        },
+        {
+          "id": "_Gdvbq6vBZw",
+          "title": "What If You Had the Worst Day Ever at School?",
+          "url": "https://www.youtube.com/watch?v=_Gdvbq6vBZw",
+          "durationSec": 560,
+          "duration": "9:20",
+          "views": 316,
+          "ageDays": 11,
+          "ago": "11d ago",
+          "thumb": "https://i.ytimg.com/vi/_Gdvbq6vBZw/mqdefault.jpg"
+        },
+        {
+          "id": "1uM0qs9x91A",
+          "title": "I Woke Up as My Crush… and She Found My 147 Photos",
+          "url": "https://www.youtube.com/watch?v=1uM0qs9x91A",
+          "durationSec": 550,
+          "duration": "9:10",
+          "views": 751,
+          "ageDays": 12,
+          "ago": "12d ago",
+          "thumb": "https://i.ytimg.com/vi/1uM0qs9x91A/mqdefault.jpg"
+        },
+        {
+          "id": "wTyGfkaIFF0",
+          "title": "hat If You Woke Up Invisible… But Your Clothes Didn't?",
+          "url": "https://www.youtube.com/watch?v=wTyGfkaIFF0",
+          "durationSec": 583,
+          "duration": "9:43",
+          "views": 325,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/wTyGfkaIFF0/mqdefault.jpg"
+        },
+        {
+          "id": "XECYpv-cIoE",
+          "title": "What if you went back in time and joined a dangerous gang for the sake of your crush?",
+          "url": "https://www.youtube.com/watch?v=XECYpv-cIoE",
+          "durationSec": 502,
+          "duration": "8:22",
+          "views": 83,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/XECYpv-cIoE/mqdefault.jpg"
+        },
+        {
+          "id": "UGuynFuzcNk",
+          "title": "What If Life Became an RPG and You Started at Level 1?",
+          "url": "https://www.youtube.com/watch?v=UGuynFuzcNk",
+          "durationSec": 714,
+          "duration": "11:54",
+          "views": 160,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/UGuynFuzcNk/mqdefault.jpg"
+        },
+        {
+          "id": "8lZ5leRJ8zs",
+          "title": "What If You Had SUPERNATURAL INSTINCT in High School?",
+          "url": "https://www.youtube.com/watch?v=8lZ5leRJ8zs",
+          "durationSec": 780,
+          "duration": "13:00",
+          "views": 93000,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/8lZ5leRJ8zs/mqdefault.jpg"
+        },
+        {
+          "id": "yLqMBwtoXIw",
+          "title": "What If You Woke Up as a Girl?",
+          "url": "https://www.youtube.com/watch?v=yLqMBwtoXIw",
+          "durationSec": 288,
+          "duration": "4:48",
+          "views": 927,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/yLqMBwtoXIw/mqdefault.jpg"
+        },
+        {
+          "id": "shRBzAzotbQ",
+          "title": "What If Your Bully Was Secretly In Love With You?",
+          "url": "https://www.youtube.com/watch?v=shRBzAzotbQ",
+          "durationSec": 410,
+          "duration": "6:50",
+          "views": 307,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/shRBzAzotbQ/mqdefault.jpg"
+        },
+        {
+          "id": "FvxcoqHn0Lk",
+          "title": "1 Boy. 1,000 Girls. 30 Days. It Got Out of Hand",
+          "url": "https://www.youtube.com/watch?v=FvxcoqHn0Lk",
+          "durationSec": 687,
+          "duration": "11:27",
+          "views": 253,
+          "ageDays": 14,
+          "ago": "2w ago",
+          "thumb": "https://i.ytimg.com/vi/FvxcoqHn0Lk/mqdefault.jpg"
+        },
+        {
+          "id": "qsuoMSdxmUY",
+          "title": "What If You Could Hear Your Girlfriend's Thoughts for 24 Hours?",
+          "url": "https://www.youtube.com/watch?v=qsuoMSdxmUY",
+          "durationSec": 593,
+          "duration": "9:53",
+          "views": 100,
+          "ageDays": 21,
+          "ago": "3w ago",
+          "thumb": "https://i.ytimg.com/vi/qsuoMSdxmUY/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T21:22:47.409Z",
+      "foundVia": [
+        {
+          "title": "What If You Had SUPERNATURAL INSTINCT in High School?",
+          "href": "/watch?v=8lZ5leRJ8zs&pp=ygUMc3VwZXJuYXR1cmFs",
+          "views": 93000,
+          "age": 14
+        }
+      ]
+    },
+    {
       "href": "/@FameScope247",
       "url": "https://www.youtube.com/@FameScope247",
       "status": "ok",
@@ -1273,6 +1466,201 @@
           "href": "/watch?v=nnVqYxjOGfE&pp=ygUcc29icmVuYXR1cmFsIGRlYW4gd2luY2hlc3Rlcg%3D%3D",
           "views": 566,
           "age": 0
+        }
+      ]
+    },
+    {
+      "href": "/@Dominionlifenetwork",
+      "url": "https://www.youtube.com/@Dominionlifenetwork",
+      "status": "ok",
+      "reason": "",
+      "originalTitles": [
+        "THE SECRETS TO A BALANCED SPIRITUAL LIFE: HOW TO DEVELOP A  LIFE OF POWER, WISDOM AND DOMINION.",
+        "THE TWO WINGS OF DESTINY: HOW TO COMBINE SUPERNATURAL POWER WITH PRACTICAL INTELLIGENCE.",
+        "THE SECRET OF THE NEW BIRTH : HOW GOD RECREATES THE HUMAN HEART FROM WITHIN | DR. DAVID OGBUELI",
+        "THE FIVE KEYS TO BREAKING FOUNDATIONAL PROBLEMS : HOW TO OVERCOME GENERATIONAL CYCLES",
+        "HOW TO LIVE A TOTALLY CONSECRATED LIFE : THE FIVE AREAS OF YOUR LIFE YOU MUST SURRENDER TO GOD.",
+        "THE POWER OF CONSECRATION : THE FOUNDATION EVERY BELIEVER NEEDS TO FULFIL THEIR GOD GIVEN DESTINY",
+        "YOU ARE GOD’S ANSWER TO THE WORLD : DISCOVER THE POWER AND PURPOSE OF THE CHURCH | DR. DAVID OGBUELI",
+        "THE JESUS REVOLUTION : HOW TO MOVE INTO THE FULLNESS OF CHRIST | DR  DAVID OGBUELI",
+        "HOW TO CARRY GOD’S POWER : THE THREE DIMENSIONS OF THE HOLY SPIRIT AND THE CHARACTER TO SUSTAIN IT",
+        "THE PROVISION WAS MADE BEFORE THE PROBLEM :HOW TO ACCESS GOD’S PREPARED SOLUTIONS| DR  DAVID OGBUELI",
+        "THE SEVEN SPIRITS OF GOD : UNLOCKING THE ANOINTING FOR CREATIVITY, INNOVATION AND EXCELLENCE.",
+        "WHY YOUR FAITH IS NOT WORKING : DISCOVER THE MISSING CONNECTION BETWEEN FAITH AND LOVE.",
+        "HOW TO BECOME WISE : THE FIVE FOUNDATIONS OF SPIRITUAL INTELLIGENCE | DR  DAVID OGBUELI",
+        "THE TWO LAWS OF THE SUPERNATURAL : HOW TO ACTIVATE GOD'S POWER AND PRODUCE MIRACULOUS RESULTS",
+        "HOW TO ENFORCE HEAVEN’S DECISIONS ON EARTH : UNDERSTANDING THE JUDICIAL SYSTEM OF GOD."
+      ],
+      "name": "DOMINION LIFE",
+      "handle": "@Dominionlifenetwork",
+      "avatar": "https://yt3.googleusercontent.com/19bWGmkt_IG73TnlDJvEM0OXBIKR9r9ArhSZJ2WiTNEQC-woT1fMfGIloqvbsqgGIo2T8H0slOE=s160-c-k-c0x00ffffff-no-rj",
+      "subs": 260,
+      "totalVideosHdr": 76,
+      "joined": "Mar 14, 2021",
+      "country": "Nigeria",
+      "description": "DOMINION LIFE is dedicated to sharing deep insights, divine revelations, and kingdom-based teachings from the Word of God.\n\nInspired by and dedicated to the ministry of Pastor David Ogbueli, our mission is to illuminate God’s Word, deepen spiritual understanding, inspire transformation, and equip believers to fulfil their kingdom purpose.\n\nRaising Leaders That Transform Society.\n\nWelcome to DOMINI",
+      "language": "en",
+      "firstVideoDate": "2026-11-11T21:30:40.793Z",
+      "firstVideoApprox": true,
+      "firstVideoAgeDays": 21,
+      "longCount": 69,
+      "shortsCount": 7,
+      "longViews": 35612,
+      "totalViews": 33124,
+      "avgViews": 516,
+      "viewsPerDay": 1696,
+      "bestVideo": {
+        "id": "j2qcpjkBQqQ",
+        "title": "THE SPIRITUAL SECRET BEHIND SUPERNATURAL SPEED AND BREAKTHROUGHS by Pastor David Ogbueli",
+        "url": "https://www.youtube.com/watch?v=j2qcpjkBQqQ",
+        "durationSec": 2557,
+        "duration": "42:37",
+        "views": 7000,
+        "ageDays": 14,
+        "ago": "2w ago",
+        "thumb": "https://i.ytimg.com/vi/j2qcpjkBQqQ/mqdefault.jpg"
+      },
+      "videos": [
+        {
+          "id": "3xn5BEnb19U",
+          "title": "THE SECRETS TO A BALANCED SPIRITUAL LIFE: HOW TO DEVELOP A  LIFE OF POWER, WISDOM AND DOMINION.",
+          "url": "https://www.youtube.com/watch?v=3xn5BEnb19U",
+          "durationSec": 1471,
+          "duration": "24:31",
+          "views": 192,
+          "ageDays": 0,
+          "ago": "16h ago",
+          "thumb": "https://i.ytimg.com/vi/3xn5BEnb19U/mqdefault.jpg"
+        },
+        {
+          "id": "iAN-6J9_Ifo",
+          "title": "THE TWO WINGS OF DESTINY: HOW TO COMBINE SUPERNATURAL POWER WITH PRACTICAL INTELLIGENCE.",
+          "url": "https://www.youtube.com/watch?v=iAN-6J9_Ifo",
+          "durationSec": 1479,
+          "duration": "24:39",
+          "views": 323,
+          "ageDays": 0,
+          "ago": "16h ago",
+          "thumb": "https://i.ytimg.com/vi/iAN-6J9_Ifo/mqdefault.jpg"
+        },
+        {
+          "id": "wZlZqginEqY",
+          "title": "THE SECRET OF THE NEW BIRTH : HOW GOD RECREATES THE HUMAN HEART FROM WITHIN | DR. DAVID OGBUELI",
+          "url": "https://www.youtube.com/watch?v=wZlZqginEqY",
+          "durationSec": 2515,
+          "duration": "41:55",
+          "views": 400,
+          "ageDays": 1,
+          "ago": "1d ago",
+          "thumb": "https://i.ytimg.com/vi/wZlZqginEqY/mqdefault.jpg"
+        },
+        {
+          "id": "PMOWP6k3PaU",
+          "title": "THE FIVE KEYS TO BREAKING FOUNDATIONAL PROBLEMS : HOW TO OVERCOME GENERATIONAL CYCLES",
+          "url": "https://www.youtube.com/watch?v=PMOWP6k3PaU",
+          "durationSec": 1876,
+          "duration": "31:16",
+          "views": 928,
+          "ageDays": 1,
+          "ago": "1d ago",
+          "thumb": "https://i.ytimg.com/vi/PMOWP6k3PaU/mqdefault.jpg"
+        },
+        {
+          "id": "fZPjLobTW18",
+          "title": "HOW TO LIVE A TOTALLY CONSECRATED LIFE : THE FIVE AREAS OF YOUR LIFE YOU MUST SURRENDER TO GOD.",
+          "url": "https://www.youtube.com/watch?v=fZPjLobTW18",
+          "durationSec": 2073,
+          "duration": "34:33",
+          "views": 5100,
+          "ageDays": 2,
+          "ago": "2d ago",
+          "thumb": "https://i.ytimg.com/vi/fZPjLobTW18/mqdefault.jpg"
+        },
+        {
+          "id": "MA6395lWB04",
+          "title": "THE POWER OF CONSECRATION : THE FOUNDATION EVERY BELIEVER NEEDS TO FULFIL THEIR GOD GIVEN DESTINY",
+          "url": "https://www.youtube.com/watch?v=MA6395lWB04",
+          "durationSec": 2102,
+          "duration": "35:02",
+          "views": 667,
+          "ageDays": 2,
+          "ago": "2d ago",
+          "thumb": "https://i.ytimg.com/vi/MA6395lWB04/mqdefault.jpg"
+        },
+        {
+          "id": "jDH1kK6QKVk",
+          "title": "YOU ARE GOD’S ANSWER TO THE WORLD : DISCOVER THE POWER AND PURPOSE OF THE CHURCH | DR. DAVID OGBUELI",
+          "url": "https://www.youtube.com/watch?v=jDH1kK6QKVk",
+          "durationSec": 3138,
+          "duration": "52:18",
+          "views": 239,
+          "ageDays": 4,
+          "ago": "4d ago",
+          "thumb": "https://i.ytimg.com/vi/jDH1kK6QKVk/mqdefault.jpg"
+        },
+        {
+          "id": "kKz0qlT_yW0",
+          "title": "THE JESUS REVOLUTION : HOW TO MOVE INTO THE FULLNESS OF CHRIST | DR  DAVID OGBUELI",
+          "url": "https://www.youtube.com/watch?v=kKz0qlT_yW0",
+          "durationSec": 1237,
+          "duration": "20:37",
+          "views": 182,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/kKz0qlT_yW0/mqdefault.jpg"
+        },
+        {
+          "id": "HYQbvWmU1Fg",
+          "title": "HOW TO CARRY GOD’S POWER : THE THREE DIMENSIONS OF THE HOLY SPIRIT AND THE CHARACTER TO SUSTAIN IT",
+          "url": "https://www.youtube.com/watch?v=HYQbvWmU1Fg",
+          "durationSec": 3326,
+          "duration": "55:26",
+          "views": 1200,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/HYQbvWmU1Fg/mqdefault.jpg"
+        },
+        {
+          "id": "zUvko0YKgz0",
+          "title": "THE PROVISION WAS MADE BEFORE THE PROBLEM :HOW TO ACCESS GOD’S PREPARED SOLUTIONS| DR  DAVID OGBUELI",
+          "url": "https://www.youtube.com/watch?v=zUvko0YKgz0",
+          "durationSec": 3282,
+          "duration": "54:42",
+          "views": 1000,
+          "ageDays": 5,
+          "ago": "5d ago",
+          "thumb": "https://i.ytimg.com/vi/zUvko0YKgz0/mqdefault.jpg"
+        },
+        {
+          "id": "XXye_c1HiFw",
+          "title": "THE SEVEN SPIRITS OF GOD : UNLOCKING THE ANOINTING FOR CREATIVITY, INNOVATION AND EXCELLENCE.",
+          "url": "https://www.youtube.com/watch?v=XXye_c1HiFw",
+          "durationSec": 1558,
+          "duration": "25:58",
+          "views": 419,
+          "ageDays": 6,
+          "ago": "6d ago",
+          "thumb": "https://i.ytimg.com/vi/XXye_c1HiFw/mqdefault.jpg"
+        },
+        {
+          "id": "JwvYX_UcLts",
+          "title": "WHY YOUR FAITH IS NOT WORKING : DISCOVER THE MISSING CONNECTION BETWEEN FAITH AND LOVE.",
+          "url": "https://www.youtube.com/watch?v=JwvYX_UcLts",
+          "durationSec": 2085,
+          "duration": "34:45",
+          "views": 140,
+          "ageDays": 6,
+          "ago": "6d ago",
+          "thumb": "https://i.ytimg.com/vi/JwvYX_UcLts/mqdefault.jpg"
+        }
+      ],
+      "checkedAt": "2026-12-02T21:30:52.900Z",
+      "foundVia": [
+        {
+          "title": "THE TWO LAWS OF THE SUPERNATURAL : HOW TO ACTIVATE GOD'S POWER AND PRODUCE MIRACULOUS RESULTS",
+          "href": "/watch?v=tNTWa5hVSXY&pp=ygUMc3VwZXJuYXR1cmFs0gcJCXIIAYcqIYzv",
+          "views": 2000,
+          "age": 7
         }
       ]
     },

@@ -10,6 +10,8 @@ module.exports = {
   // Nicho pequeno: busca mais fundo em cada consulta
   searchScrolls: 6,
   concurrency: 3,
+  // MAX_AGE=35 permite a análise "quase lá" (canais um pouco mais velhos que 3 semanas)
+  maxFirstVideoAgeDays: +process.env.MAX_AGE || 21,
   // Mesmos critérios de desempenho e de vídeo longo do finder de terror
   searchFilters: [
     'CAMSBggEEAEYAg%3D%3D', // este mês + vídeo + > 20 min, por views

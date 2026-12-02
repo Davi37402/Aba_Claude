@@ -11,11 +11,22 @@ const CH_FILE = path.join(DATA_DIR, 'channels.json');
 const data = fs.existsSync(CH_FILE) ? JSON.parse(fs.readFileSync(CH_FILE, 'utf8'))
   : { generatedAt: new Date().toISOString(), criteria: { maxFirstVideoAgeDays: cfg.maxFirstVideoAgeDays, ...cfg.performance, minLongVideoSeconds: cfg.minLongVideoSeconds }, channels: [] };
 // Se existirem os arquivos de análise (checked-*.json), junta todos os aprovados (inclui duplicados p/ dedupe abaixo)
-const checkedFiles = fs.existsSync(DATA_DIR) ? fs.readdirSync(DATA_DIR).filter((f) => /^checked.*\.json$/.test(f)) : [];
+const checkedFiles = fs.existsSync(DATA_DIR) ? fs.readdirSync(DATA_DIR).filter((f) => /^checked(?!-near).*\.json$/.test(f)) : [];
 if (checkedFiles.length) {
   data.channels = checkedFiles.flatMap((f) => Object.values(JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8'))))
     .filter((r) => r.status === 'ok');
 }
+// "Quase lá": canais analisados com limite de idade maior (MAX_AGE), em checked-near.json
+const NEAR_FILE = path.join(DATA_DIR, 'checked-near.json');
+if (fs.existsSync(NEAR_FILE)) {
+  const main = new Set(data.channels.map((c) => c.href));
+  for (const c of Object.values(JSON.parse(fs.readFileSync(NEAR_FILE, 'utf8')))) {
+    // aprovados com limite maior, ou novos que só ficaram abaixo da meta de views
+    const lowPerf = /^desempenho baixo/.test(c.reason || '') && c.longViews >= cfg.performance.minTotalViews / 2;
+    if ((c.status === 'ok' || lowPerf) && !main.has(c.href)) data.channels.push({ ...c, near: true, nearReason: lowPerf ? 'abaixo da meta de views' : '' });
+  }
+}
+data.criteria = { maxFirstVideoAgeDays: cfg.maxFirstVideoAgeDays, ...cfg.performance, minLongVideoSeconds: cfg.minLongVideoSeconds };
 const LANG_LABEL = Object.fromEntries(Object.entries(cfg.languages).map(([k, v]) => [k, v.label]));
 
 // Dados mínimos para a página
@@ -24,7 +35,7 @@ const byUrl = {};
 for (const c of data.channels) {
   const key = (c.handle || c.name || c.url).toLowerCase();
   const prev = byUrl[key];
-  if (!prev || (c.originalTitles || []).length > (prev.originalTitles || []).length) byUrl[key] = c;
+  if (!prev || (prev.near && !c.near) || (prev.near === c.near && (c.originalTitles || []).length > (prev.originalTitles || []).length)) byUrl[key] = c;
 }
 data.channels = Object.values(byUrl);
 // Data aproximada: veio do texto relativo ("3 weeks ago") porque a página do vídeo não pôde ser lida.
@@ -37,7 +48,7 @@ for (const c of data.channels) {
     if (jd < c.firstVideoAgeDays) { c.firstVideoAgeDays = +jd.toFixed(1); c.firstVideoDate = j.toISOString(); c.viewsPerDay = Math.round(c.longViews / Math.max(1, jd)); }
   }
 }
-// Filtro de nicho: só canais de terror
+// Filtro de nicho
 const { detectLang } = require('./lang');
 const horror = data.channels.filter((c) => {
   // re-detecta o idioma com os títulos originais
@@ -60,6 +71,9 @@ const channels = horror.map((c) => ({
   country: c.country, joined: c.joined, firstVideoDate: c.firstVideoDate, firstVideoAgeDays: c.firstVideoAgeDays,
   longCount: c.longCount, shortsCount: c.shortsCount, longViews: c.longViews, avgViews: c.avgViews,
   viewsPerDay: c.viewsPerDay, description: c.description, firstVideoApprox: !!c.firstVideoApprox,
+  // quase lá: o 1º vídeo passou um pouco do limite
+  nearReason: [c.firstVideoAgeDays > cfg.maxFirstVideoAgeDays + 0.99 ? '1º vídeo há ' + Math.round(c.firstVideoAgeDays) + ' dias' : '', c.nearReason].filter(Boolean).join(' · '),
+  near: !!c.near || c.firstVideoAgeDays > cfg.maxFirstVideoAgeDays + 0.99,
   bestVideo: c.bestVideo && { title: c.bestVideo.title, url: c.bestVideo.url, views: c.bestVideo.views, thumb: c.bestVideo.thumb, duration: c.bestVideo.duration },
   videos: (c.videos || []).slice(0, 4).map((v) => ({ title: v.title, url: v.url, views: v.views, thumb: v.thumb, ago: v.ago, duration: v.duration }))
 }));
@@ -129,6 +143,9 @@ header p{margin:4px 0 0;color:var(--muted)}
 .vids img{width:100%;height:100%;object-fit:cover;display:block}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 .btn{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:7px 12px;border-radius:8px}
+.near-h{margin:40px 0 4px;font-size:22px}
+.near-p{margin:0 0 16px;color:var(--muted)}
+.card.is-near{opacity:.92}
 .empty{padding:60px 0;text-align:center;color:var(--muted)}
 @media (max-width:420px){.grid{grid-template-columns:1fr}header h1{font-size:34px}.bar .count{margin-left:0;width:100%}}
 </style>
@@ -153,6 +170,11 @@ header p{margin:4px 0 0;color:var(--muted)}
   <span class="count" id="count"></span>
 </div>
 <div class="grid" id="grid"></div>
+<section id="nearWrap" hidden>
+  <h2 class="near-h">Quase lá</h2>
+  <p class="near-p">Canais novos e focados na série que ficaram perto dos critérios: 1º vídeo há até 35 dias e/ou views um pouco abaixo da meta. Não entram na lista principal.</p>
+  <div class="grid" id="nearGrid"></div>
+</section>
 </div>
 <script>
 const DATA = ${json};
@@ -162,7 +184,8 @@ const dt = s => s ? new Date(s).toLocaleDateString('pt-BR',{day:'2-digit',month:
 let lang = 'all', sort = 'viewsPerDay', q = '';
 try { const s = JSON.parse(localStorage.getItem('nf-state-${cfg.niche}')||'{}'); lang = s.lang||lang; sort = s.sort||sort; } catch {}
 
-document.getElementById('sub').textContent = DATA.channels.length + ' canais validados · gerado em ' + new Date(DATA.generatedAt).toLocaleString('pt-BR');
+const MAIN = DATA.channels.filter(ch => !ch.near).length;
+document.getElementById('sub').textContent = MAIN + ' canais validados' + (DATA.channels.length > MAIN ? ' + ' + (DATA.channels.length - MAIN) + ' quase lá' : '') + ' · gerado em ' + new Date(DATA.generatedAt).toLocaleString('pt-BR');
 const c = DATA.criteria;
 document.getElementById('criteria').innerHTML = [
   '1º vídeo há ≤ ' + c.maxFirstVideoAgeDays + ' dias',
@@ -184,7 +207,7 @@ document.getElementById('q').oninput = e => { q = e.target.value.toLowerCase(); 
 
 function card(ch) {
   const b = ch.bestVideo || {};
-  return '<article class="card">' +
+  return '<article class="card'+(ch.near?' is-near':'')+'">' +
     '<a class="thumb" href="'+esc(b.url)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(b.thumb)+'" alt="">' +
       '<span class="badge">'+fmt(b.views)+' views</span>' + (b.duration ? '<span class="dur">'+esc(b.duration)+'</span>' : '') + '</a>' +
     '<div class="body">' +
@@ -200,6 +223,7 @@ function card(ch) {
         '<div class="stat"><b>'+fmt(ch.avgViews)+'</b><span>média/vídeo</span></div>' +
         '<div class="stat"><b>'+(ch.firstVideoApprox ? '~' : '')+Math.round(ch.firstVideoAgeDays)+'d</b><span>desde o 1º vídeo'+(ch.firstVideoApprox ? ' (aprox.)' : '')+'</span></div>' +
       '</div>' +
+      (ch.near && ch.nearReason ? '<div class="best" style="color:var(--accent);font-weight:600">Quase lá: '+esc(ch.nearReason)+'</div>' : '') +
       '<div class="best">Melhor vídeo: <a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.title)+'</a></div>' +
       '<div class="vids">' + ch.videos.map(v => '<a href="'+esc(v.url)+'" target="_blank" rel="noopener" title="'+esc(v.title+' · '+fmt(v.views)+' views · '+v.ago)+'"><img loading="lazy" src="'+esc(v.thumb)+'" alt=""></a>').join('') + '</div>' +
       '<div class="foot"><span>1º vídeo: '+(ch.firstVideoApprox ? '~' : '')+dt(ch.firstVideoDate)+(ch.shortsCount ? ' · '+ch.shortsCount+' shorts' : '')+'</span>' +
@@ -211,8 +235,11 @@ function render() {
   langBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   let list = DATA.channels.filter(ch => (lang === 'all' || ch.language === lang) && (!q || (ch.name+' '+ch.handle).toLowerCase().includes(q)));
   list.sort((a,b) => sort === 'firstVideoAgeDays' ? a[sort]-b[sort] : b[sort]-a[sort]);
-  document.getElementById('count').textContent = list.length + ' canais';
-  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nenhum canal para esse filtro.</div>';
+  const main = list.filter(ch => !ch.near), near = list.filter(ch => ch.near);
+  document.getElementById('count').textContent = main.length + ' canais' + (near.length ? ' · ' + near.length + ' quase lá' : '');
+  document.getElementById('grid').innerHTML = main.length ? main.map(card).join('') : '<div class="empty">Nenhum canal para esse filtro.</div>';
+  document.getElementById('nearWrap').hidden = !near.length;
+  document.getElementById('nearGrid').innerHTML = near.map(card).join('');
 }
 render();
 </script>

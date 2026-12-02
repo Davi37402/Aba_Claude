@@ -26,6 +26,7 @@ NICHE=supernatural node scraper/build-html.js          # só regenera a página
 ```
 
 - Configuração: `scraper/config-supernatural.js` (termos de busca por idioma; o nicho é escolhido pela variável `NICHE`).
+- **Quase lá**: `NICHE=supernatural MAX_AGE=35 node scraper/finder.js --langs pt,es,fr,pl,it,de,en --tag near --skip-search` reanalisa canais da série com limite de 35 dias (precisa de `data/supernatural/candidates-near.json`). Eles aparecem numa seção separada da página, com o motivo.
 - Filtro de nicho (`supernaturalScore` em `scraper/niche.js`): ≥ 60% dos títulos precisam citar a série (Supernatural, Winchester, Castiel, Sam/Dean, "Nie z tego świata"...). "Sobrenatural" sozinho não conta, porque também é palavra comum de terror.
 
 ## Como funciona
