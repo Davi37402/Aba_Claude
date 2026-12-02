@@ -2,11 +2,13 @@
 // Uso: node scraper/build-html.js
 const fs = require('fs');
 const path = require('path');
-const cfg = require('./config');
-const { horrorScore } = require('./niche');
+const NICHE = process.env.NICHE || (process.argv.includes('--niche') ? process.argv[process.argv.indexOf('--niche') + 1] : '');
+const cfg = require(NICHE ? `./config-${NICHE}` : './config');
+const nicheFn = cfg.nicheModule ? require(cfg.nicheModule).nicheScore : (c) => { const h = require('./niche').horrorScore(c); return { ...h, ok: h.isHorror }; };
+const PAGE = cfg.page || { title: 'Niche Finder · Terror', nicheLabel: '', nicheStat: '' };
 
 const ROOT = path.join(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = path.join(ROOT, 'data', cfg.dataSubdir || '');
 const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'channels.json'), 'utf8'));
 // Se existirem os arquivos de análise (checked-*.json), junta todos os aprovados (inclui duplicados p/ dedupe abaixo)
 const checkedFiles = fs.existsSync(DATA_DIR) ? fs.readdirSync(DATA_DIR).filter((f) => /^checked.*\.json$/.test(f)) : [];
@@ -28,7 +30,7 @@ data.channels = Object.values(byUrl);
 // Data aproximada: veio do texto relativo ("3 weeks ago") porque a página do vídeo não pôde ser lida.
 // Se o canal foi criado (Joined) há menos dias que isso, o 1º vídeo é limitado pela data de criação.
 for (const c of data.channels) {
-  if (c.firstVideoApprox === undefined) c.firstVideoApprox = Number.isInteger(c.firstVideoAgeDays) && c.firstVideoAgeDays % 7 === 0;
+  if (c.firstVideoApprox === undefined && !c.firstVideoSource) c.firstVideoApprox = Number.isInteger(c.firstVideoAgeDays) && c.firstVideoAgeDays % 7 === 0;
   const j = c.joined ? new Date(c.joined + ' UTC') : null;
   if (j && !isNaN(j)) {
     const jd = (Date.now() - j.getTime()) / 864e5;
@@ -44,25 +46,26 @@ const horror = data.channels.filter((c) => {
   if (!LANG_LABEL[c.language]) { console.log(`  fora dos idiomas: ${c.name}`); return false; }
   // Upload em massa (dezenas de vídeos longos "publicados" em ~1 dia) não é crescimento orgânico
   if (c.firstVideoAgeDays < 2 && c.longCount > 30) { console.log(`  upload em massa: ${c.name} (${c.longCount} vídeos em ${c.firstVideoAgeDays}d)`); return false; }
-  const h = horrorScore(c);
-  if (!h.isHorror) console.log(`  fora do nicho: ${c.name} (títulos de terror: ${Math.round(h.titleRatio * 100)}%)`);
-  return h.isHorror;
+  const h = nicheFn(c);
+  c.nicheRatio = h.titleRatio;
+  if (!h.ok) console.log(`  fora do nicho: ${c.name} (títulos do nicho: ${Math.round(h.titleRatio * 100)}%)`);
+  return h.ok;
 });
 // Consistência de datas: 1º vídeo nunca mais novo que o vídeo mais antigo listado
 for (const c of horror) {
   const gridMax = Math.max(0, ...(c.videos || []).map((v) => v.ageDays || 0));
-  if (gridMax > c.firstVideoAgeDays + 1) { c.firstVideoAgeDays = gridMax; c.firstVideoDate = new Date(Date.now() - gridMax * 864e5).toISOString(); c.viewsPerDay = Math.round(c.longViews / gridMax); }
+  if (gridMax > c.firstVideoAgeDays + 1 && c.firstVideoSource !== 'joined') { c.firstVideoAgeDays = gridMax; c.firstVideoDate = new Date(Date.now() - gridMax * 864e5).toISOString(); c.viewsPerDay = Math.round(c.longViews / gridMax); }
 }
 const channels = horror.map((c) => ({
   name: c.name, handle: c.handle, url: c.url, avatar: c.avatar, subs: c.subs, language: c.language,
   country: c.country, joined: c.joined, firstVideoDate: c.firstVideoDate, firstVideoAgeDays: c.firstVideoAgeDays,
   longCount: c.longCount, shortsCount: c.shortsCount, longViews: c.longViews, avgViews: c.avgViews,
-  viewsPerDay: c.viewsPerDay, description: c.description, firstVideoApprox: !!c.firstVideoApprox,
+  viewsPerDay: c.viewsPerDay, description: c.description, firstVideoApprox: !!c.firstVideoApprox, firstVideoSource: c.firstVideoSource || '', nicheRatio: c.nicheRatio,
   bestVideo: c.bestVideo && { title: c.bestVideo.title, url: c.bestVideo.url, views: c.bestVideo.views, thumb: c.bestVideo.thumb, duration: c.bestVideo.duration },
   videos: (c.videos || []).slice(0, 4).map((v) => ({ title: v.title, url: v.url, views: v.views, thumb: v.thumb, ago: v.ago, duration: v.duration }))
 }));
 
-const json = JSON.stringify({ generatedAt: data.generatedAt, criteria: data.criteria, langs: LANG_LABEL, channels })
+const json = JSON.stringify({ generatedAt: data.generatedAt, criteria: data.criteria, langs: LANG_LABEL, page: PAGE, channels })
   .replace(/</g, '\\u003c').replace(/\uFFFD/g, '');
 
 const html = `<!doctype html>
@@ -70,7 +73,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niche Finder Terror</title>
+<title>${PAGE.title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Creepster&display=swap" rel="stylesheet">
 <style>
@@ -134,7 +137,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 <body>
 <div class="wrap">
 <header>
-  <h1>Niche Finder · Terror</h1>
+  <h1>${PAGE.title}</h1>
   <p id="sub"></p>
   <div class="criteria" id="criteria"></div>
 </header>
@@ -158,7 +161,7 @@ const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','')+'M' : n >= 1e3 ?
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt = s => s ? new Date(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}) : '—';
 let lang = 'all', sort = 'viewsPerDay', q = '';
-try { const s = JSON.parse(localStorage.getItem('nf-state')||'{}'); lang = s.lang||lang; sort = s.sort||sort; } catch {}
+try { const s = JSON.parse(localStorage.getItem('nf-state-'+(DATA.page.title||''))||'{}'); lang = s.lang||lang; sort = s.sort||sort; } catch {}
 
 document.getElementById('sub').textContent = DATA.channels.length + ' canais validados · gerado em ' + new Date(DATA.generatedAt).toLocaleString('pt-BR');
 const c = DATA.criteria;
@@ -167,8 +170,9 @@ document.getElementById('criteria').innerHTML = [
   'Somente vídeos longos (≥ ' + Math.round(c.minLongVideoSeconds/60) + ' min)',
   '≥ ' + fmt(c.minTotalViews) + ' views totais ou 1 vídeo ≥ ' + fmt(c.minBestVideoViews),
   'Sem canais de Shorts',
-  '~ = data aproximada (YouTube só mostra \"3 semanas atrás\")'
-].map(t => '<span>'+esc(t)+'</span>').join('');
+  DATA.page.nicheLabel,
+  DATA.page.nicheStat ? '≤ = canal criado nessa data (o 1º vídeo não pode ser anterior)' : '~ = data aproximada (YouTube só mostra \"3 semanas atrás\")'
+].filter(Boolean).map(t => '<span>'+esc(t)+'</span>').join('');
 
 const langBox = document.getElementById('langs');
 const counts = DATA.channels.reduce((a,ch) => (a[ch.language]=(a[ch.language]||0)+1, a), {});
@@ -196,16 +200,17 @@ function card(ch) {
         '<div class="stat"><b>'+fmt(ch.viewsPerDay)+'</b><span>views/dia</span></div>' +
         '<div class="stat"><b>'+ch.longCount+'</b><span>vídeos longos</span></div>' +
         '<div class="stat"><b>'+fmt(ch.avgViews)+'</b><span>média/vídeo</span></div>' +
-        '<div class="stat"><b>'+(ch.firstVideoApprox ? '~' : '')+Math.round(ch.firstVideoAgeDays)+'d</b><span>desde o 1º vídeo'+(ch.firstVideoApprox ? ' (aprox.)' : '')+'</span></div>' +
+        '<div class="stat"><b>'+(ch.firstVideoApprox ? '~' : ch.firstVideoSource === 'joined' ? '≤' : '')+Math.round(ch.firstVideoAgeDays)+'d</b><span>desde o 1º vídeo'+(ch.firstVideoApprox ? ' (aprox.)' : '')+'</span></div>' +
       '</div>' +
+      (DATA.page.nicheStat && ch.nicheRatio != null ? '<div class="best">'+Math.round(ch.nicheRatio*100)+'% dos '+esc(DATA.page.nicheStat)+'</div>' : '') +
       '<div class="best">Melhor vídeo: <a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.title)+'</a></div>' +
       '<div class="vids">' + ch.videos.map(v => '<a href="'+esc(v.url)+'" target="_blank" rel="noopener" title="'+esc(v.title+' · '+fmt(v.views)+' views · '+v.ago)+'"><img loading="lazy" src="'+esc(v.thumb)+'" alt=""></a>').join('') + '</div>' +
-      '<div class="foot"><span>1º vídeo: '+(ch.firstVideoApprox ? '~' : '')+dt(ch.firstVideoDate)+(ch.shortsCount ? ' · '+ch.shortsCount+' shorts' : '')+'</span>' +
+      '<div class="foot"><span>1º vídeo: '+(ch.firstVideoApprox ? '~' : ch.firstVideoSource === 'joined' ? 'após ' : '')+dt(ch.firstVideoDate)+(ch.shortsCount ? ' · '+ch.shortsCount+' shorts' : '')+'</span>' +
       '<a class="btn" href="'+esc(ch.url)+'/videos" target="_blank" rel="noopener">Abrir canal</a></div>' +
     '</div></article>';
 }
 function render() {
-  try { localStorage.setItem('nf-state', JSON.stringify({lang, sort})); } catch {}
+  try { localStorage.setItem('nf-state-'+(DATA.page.title||''), JSON.stringify({lang, sort})); } catch {}
   langBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   let list = DATA.channels.filter(ch => (lang === 'all' || ch.language === lang) && (!q || (ch.name+' '+ch.handle).toLowerCase().includes(q)));
   list.sort((a,b) => sort === 'firstVideoAgeDays' ? a[sort]-b[sort] : b[sort]-a[sort]);
@@ -217,5 +222,5 @@ render();
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(ROOT, 'index.html'), html);
-console.log(`index.html gerado com ${channels.length} canais`);
+fs.writeFileSync(path.join(ROOT, cfg.outHtml || 'index.html'), html);
+console.log(`${cfg.outHtml || 'index.html'} gerado com ${channels.length} canais`);

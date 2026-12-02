@@ -3,10 +3,14 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const cfg = require('./config');
+// NICHE=supernatural (ou --niche supernatural) usa scraper/config-supernatural.js
+const NICHE = process.env.NICHE || (process.argv.includes('--niche') ? process.argv[process.argv.indexOf('--niche') + 1] : '');
+const cfg = require(NICHE ? `./config-${NICHE}` : './config');
+const SLACK = cfg.relativeSlackDays ?? 6;
+const nicheTitle = cfg.nicheModule ? require(cfg.nicheModule).isSpnTitle : null;
 const { detectLang } = require('./lang');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const DATA_DIR = path.join(__dirname, '..', 'data', cfg.dataSubdir || '');
 const args = process.argv.slice(2);
 const argVal = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 // --tag xx usa arquivos de dados separados (permite rodar idiomas em paralelo)
@@ -127,7 +131,7 @@ async function searchPhase(browser, candidates) {
           if (!v.href || v.href.includes('/shorts/') || !v.channelHref) continue;
           const views = parseCount(v.meta.find((m) => /view/i.test(m)) || v.meta.find((m) => /^[\d.,]+\s*[KMB]?$/i.test(m)));
           const age = parseAgoDays(v.meta.find((m) => /ago/i.test(m)));
-          if (age === null || age > cfg.maxFirstVideoAgeDays + 7) continue;
+          if (age === null || age > cfg.maxFirstVideoAgeDays + SLACK + 1) continue;
           if (views < cfg.minSearchVideoViews) continue;
           if (parseDuration(v.duration) && parseDuration(v.duration) < cfg.minLongVideoSeconds) continue;
           const chKey = decodeURIComponent(v.channelHref.split('?')[0]);
@@ -195,6 +199,7 @@ async function sortOldest(page) {
 }
 
 async function exactPublishDate(page, videoId) {
+  if (cfg.tryWatchPage === false) return null;
   if (!(await gotoYT(page, `https://www.youtube.com/watch?v=${videoId}&hl=en`))) return null;
   if (/google\.com\/sorry/.test(page.url())) return null; // bloqueio anti-bot: não tenta contornar
   try {
@@ -219,6 +224,15 @@ async function rssCheck(page, channelId) {
   const dates = entries.map((e) => e.d).filter(Boolean);
   const sorted = dates.map((d) => new Date(d).getTime()).sort((a, b) => a - b);
   return { count: dates.length, oldest: sorted.length ? new Date(sorted[0]).toISOString() : null, complete: dates.length < 15, titles: entries.map((e) => e.t || ''), titleById: Object.fromEntries(entries.filter((e) => e.id).map((e) => [e.id, e.t])) };
+}
+
+async function readAbout(page, base) {
+  let about = '';
+  if (await gotoYT(page, `${base}/about?hl=en`)) {
+    about = await page.waitForSelector('ytd-about-channel-renderer', { timeout: 10000 })
+      .then(() => page.$eval('ytd-about-channel-renderer', (e) => e.innerText)).catch(() => '');
+  }
+  return { about, joined: (about.match(/Joined\s+([A-Za-z]{3} \d{1,2}, \d{4})/) || [])[1] || '' };
 }
 
 function daysSince(iso) { return iso ? (Date.now() - new Date(iso).getTime()) / 86400000 : null; }
@@ -249,13 +263,13 @@ async function analyzeChannel(page, cand) {
 
   let latest = (await readGrid(page)).map(parseLongItem);
   // Corte rápido: se o vídeo mais antigo visível já é velho, rejeita
-  const anyOld = latest.some((v) => v.ageDays !== null && v.ageDays > cfg.maxFirstVideoAgeDays + 6);
+  const anyOld = latest.some((v) => v.ageDays !== null && v.ageDays > cfg.maxFirstVideoAgeDays + SLACK);
   if (anyOld) { res.reason = 'tem vídeos antigos'; return res; }
 
   if (latest.length >= 30) {
     await scrollToLoad(page, 'ytd-rich-item-renderer', 6, 200);
     latest = (await readGrid(page)).map(parseLongItem);
-    if (latest.some((v) => v.ageDays !== null && v.ageDays > cfg.maxFirstVideoAgeDays + 6)) { res.reason = 'tem vídeos antigos'; return res; }
+    if (latest.some((v) => v.ageDays !== null && v.ageDays > cfg.maxFirstVideoAgeDays + SLACK)) { res.reason = 'tem vídeos antigos'; return res; }
   }
   let oldest = latest[latest.length - 1];
   let oldestReliable = latest.length < 30;
@@ -264,7 +278,7 @@ async function analyzeChannel(page, cand) {
     if (o[0]) { oldest = o[0]; oldestReliable = true; }
   }
   if (!oldestReliable && !(rss && rss.complete)) { res.reason = 'não consegui ordenar por mais antigos'; return res; }
-  if (oldest && oldest.ageDays !== null && oldest.ageDays > cfg.maxFirstVideoAgeDays + 6) { res.reason = 'primeiro vídeo longo antigo'; return res; }
+  if (oldest && oldest.ageDays !== null && oldest.ageDays > cfg.maxFirstVideoAgeDays + SLACK) { res.reason = 'primeiro vídeo longo antigo'; return res; }
 
   const longs = latest.filter((v) => v.id && (v.durationSec === 0 || v.durationSec >= cfg.minLongVideoSeconds));
   if (!longs.length) { res.reason = 'sem vídeos longos (>= 4 min)'; return res; }
@@ -300,19 +314,23 @@ async function analyzeChannel(page, cand) {
     if (sd && (!firstDate || new Date(sd) < new Date(firstDate))) firstDate = sd;
   }
   let firstAge = daysSince(firstDate);
+  let firstVideoSource = firstLongDate ? (rss && rss.complete ? 'rss' : 'watch') : 'relative';
+  // Sem data exata: a data de criação do canal ("Joined") é um limite superior seguro
+  let aboutPre = null;
+  if (firstVideoSource === 'relative' && cfg.approxMustBeBelowMax) {
+    aboutPre = await readAbout(page, base);
+    const jd = aboutPre.joined ? daysSince(new Date(aboutPre.joined + ' UTC').toISOString()) : null;
+    if (jd !== null && !isNaN(jd) && jd <= cfg.maxFirstVideoAgeDays + 0.99) { firstAge = jd; firstDate = new Date(aboutPre.joined + ' UTC').toISOString(); firstVideoSource = 'joined'; }
+    else if (firstAge !== null && firstAge >= cfg.maxFirstVideoAgeDays) { res.reason = `1º vídeo ~${firstAge.toFixed(0)}+ dias (sem data exata)`; return res; }
+  }
   // Consistência: o 1º vídeo não pode ser mais novo que o vídeo mais antigo visível na grade
   const gridMax = Math.max(0, ...latest.map((v) => v.ageDays || 0));
-  if (firstAge !== null && gridMax > firstAge + 1) { firstAge = gridMax; firstDate = new Date(Date.now() - gridMax * 86400000).toISOString(); }
+  if (firstAge !== null && gridMax > firstAge + 1 && firstVideoSource !== 'joined') { firstAge = gridMax; firstDate = new Date(Date.now() - gridMax * 86400000).toISOString(); }
   if (firstAge === null) { res.reason = 'sem data do primeiro vídeo'; return res; }
   if (firstAge > cfg.maxFirstVideoAgeDays + 0.99) { res.reason = `primeiro vídeo há ${firstAge.toFixed(0)} dias`; return res; }
 
   // 4) Aba "Sobre"
-  let about = '';
-  if (await gotoYT(page, `${base}/about?hl=en`)) {
-    about = await page.waitForSelector('ytd-about-channel-renderer', { timeout: 10000 })
-      .then(() => page.$eval('ytd-about-channel-renderer', (e) => e.innerText)).catch(() => '');
-  }
-  const joined = (about.match(/Joined\s+([A-Za-z]{3} \d{1,2}, \d{4})/) || [])[1] || '';
+  const { about, joined } = aboutPre || await readAbout(page, base);
   const totalViews = parseCount((about.match(/([\d,]+)\s+views/i) || [])[1]);
   const aboutLines = about.split('\n').map((s) => s.trim()).filter(Boolean);
   const countryIdx = aboutLines.findIndex((l) => /^Joined /.test(l));
@@ -332,7 +350,7 @@ async function analyzeChannel(page, cand) {
 
   Object.assign(res, {
     name, handle, avatar, subs, totalVideosHdr, joined, country, description,
-    language: lang, firstVideoDate: firstDate, firstVideoApprox, firstVideoAgeDays: +firstAge.toFixed(1),
+    language: lang, firstVideoDate: firstDate, firstVideoApprox: firstVideoSource === 'relative', firstVideoSource, firstVideoAgeDays: +firstAge.toFixed(1),
     longCount: longs.length, shortsCount, longViews, totalViews,
     avgViews: Math.round(longViews / longs.length),
     viewsPerDay: Math.round(longViews / Math.max(1, firstAge)),
@@ -346,6 +364,8 @@ async function analyzeChannel(page, cand) {
 async function checkPhase(browser, candidates, checked) {
   const queue = Object.values(candidates.channels)
     .filter((c) => !checked[c.href] && Object.keys(c.langs).some((l) => LANGS.includes(l)))
+    // Pré-filtro de nicho: só analisa canais com pelo menos 1 vídeo encontrado que seja do nicho
+    .filter((c) => !nicheTitle || c.seenVideos.some((v) => nicheTitle(v.title)) || nicheTitle(c.name))
     .sort((a, b) => Math.max(...b.seenVideos.map((v) => v.views)) - Math.max(...a.seenVideos.map((v) => v.views)));
   console.log(`[canais] ${queue.length} canais para analisar`);
   let done = 0;
