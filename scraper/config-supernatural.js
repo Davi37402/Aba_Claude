@@ -4,6 +4,7 @@ module.exports = {
   niche: 'supernatural',
   dataSubdir: 'supernatural',          // data/supernatural/*.json
   outHtml: 'supernatural.html',
+  nearMissSubdir: 'supernatural-relaxed', // seção "Quase lá" (ver config-supernatural-relaxed.js)
   nicheModule: './niche-supernatural',
   page: {
     title: 'Niche Finder · Supernatural',

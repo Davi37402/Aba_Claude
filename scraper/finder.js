@@ -372,7 +372,7 @@ async function checkPhase(browser, candidates, checked) {
   const queue = Object.values(candidates.channels)
     .filter((c) => !checked[c.href] && Object.keys(c.langs).some((l) => LANGS.includes(l)))
     // Pré-filtro de nicho: só analisa canais com pelo menos 1 vídeo encontrado que seja do nicho
-    .filter((c) => !nicheTitle || c.seenVideos.some((v) => nicheTitle(v.title)) || nicheTitle(c.name))
+    .filter((c) => !nicheTitle || c.seenVideos.filter((v) => nicheTitle(v.title)).length / c.seenVideos.length >= (cfg.prefilterMinShare || 0.01) || nicheTitle(c.name))
     .sort((a, b) => Math.max(...b.seenVideos.map((v) => v.views)) - Math.max(...a.seenVideos.map((v) => v.views)));
   console.log(`[canais] ${queue.length} canais para analisar`);
   let done = 0;
