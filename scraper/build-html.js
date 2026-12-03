@@ -67,7 +67,7 @@ const horror = prepare(DATA_DIR, data.channels);
 // Canais "quase lá": passada relaxada (ex.: 1º vídeo ≤ 6 meses). Mostrados em seção separada, com o motivo.
 const NEAR_DIR = cfg.nearMissSubdir ? path.join(ROOT, 'data', cfg.nearMissSubdir) : null;
 const mainKeys = new Set(horror.map((c) => (c.handle || c.name).toLowerCase()));
-const near = NEAR_DIR && fs.existsSync(NEAR_DIR) ? prepare(NEAR_DIR, []).filter((c) => !c.mixed && !mainKeys.has((c.handle || c.name).toLowerCase())) : [];
+const near = NEAR_DIR && fs.existsSync(NEAR_DIR) ? prepare(NEAR_DIR, []).filter((c) => !c.mixed && c.longViews >= 5000 && !mainKeys.has((c.handle || c.name).toLowerCase())) : [];
 for (const c of near) {
   const why = [];
   if (c.firstVideoAgeDays > cfg.maxFirstVideoAgeDays || (c.firstVideoApprox && c.firstVideoAgeDays >= cfg.maxFirstVideoAgeDays)) why.push(c.firstVideoApprox ? `1º vídeo há ~${Math.round(c.firstVideoAgeDays / 30)}+ meses (sem data exata)` : `1º vídeo há ${Math.round(c.firstVideoAgeDays)} dias`);
@@ -150,7 +150,8 @@ header p{margin:4px 0 0;color:var(--muted)}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 .btn{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:7px 12px;border-radius:8px}
 .sec{font-size:22px;margin:40px 0 4px}.secp{color:var(--muted);margin:0 0 16px;font-size:14px}.why{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:8px}
-.empty{padding:60px 0;text-align:center;color:var(--muted)}
+#mixed{min-width:0;flex:none;max-width:none}
+.empty{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--muted)}
 @media (max-width:420px){.grid{grid-template-columns:1fr}header h1{font-size:34px}.bar .count{margin-left:0;width:100%}}
 </style>
 </head>
